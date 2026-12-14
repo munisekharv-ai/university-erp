@@ -1,0 +1,80 @@
+# T03 CI/CD + T04 Artifacts. Every pull request and push to main builds both apps, runs the unit tests and
+# the M08 -> M09 acceptance tests against PostgreSQL 16, and stores the evidence linked to its work order.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_DB: erp, POSTGRES_USER: erp, POSTGRES_PASSWORD: erp }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U erp -d erp" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DB_URL: jdbc:postgresql://localhost:5432/erp
+      ERP_JWT_SECRET: ci-only-secret-ci-only-secret-ci-only-secret-0123456789
+      ERP_FAULT_INJECTION: "true"
+      ERP_RESULTS_RETRY_MS: "5000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: maven }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+
+      - name: Backend build and unit tests
+        id: backend
+        run: mvn -B -q -f backend package
+
+      - name: Frontend lint and build
+        id: frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npx oxlint src 2>&1 | tee ../frontend-lint.log
+          npm run build
+
+      - name: Knowledge retrieval self-test (T06)
+        run: python3 -I ops/knowledge/retrieve.py --selftest
+
+      - name: Start backend
+        run: |
+          java -jar backend/target/erp-backend-*.jar > backend.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:8080/actuator/health && exit 0; sleep 2; done
+          cat backend.log; exit 1
+
+      - name: Acceptance tests (AT1-AT8)
+        run: bash scripts/pilot-acceptance.sh 2>&1 | tee acceptance.log; exit ${PIPESTATUS[0]}
+
+      - name: Collect evidence
+        id: evidence
+        if: always()
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BACKEND_BUILD: ${{ steps.backend.outcome }}
+          FRONTEND_BUILD: ${{ steps.frontend.outcome }}
+        run: bash scripts/ci-evidence.sh
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.evidence.outputs.name || 'evidence' }}
+          path: evidence/
+          retention-days: 90
