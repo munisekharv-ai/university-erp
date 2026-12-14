@@ -1,0 +1,21 @@
+# Agentic workflows (8), MCP integrations (6) and knowledge collections (3).
+workflows:
+  W01: { name: Intake,               lead: C01, does: "Turn a request into a work order (scripts/wo.sh new) with module, acceptance checks and a pinned base commit" }
+  W02: { name: Design,               lead: C02, does: "Agree contracts and data changes before code; recorded under docs/" }
+  W03: { name: Implementation,       lead: module agent, does: "Work in the work order's own worktree and branch; open a PR titled [WO-nnnn]" }
+  W04: { name: Staging Verification, lead: C04, does: "Deploy the PR build to staging and run scripts/pilot-acceptance.sh" }
+  W05: { name: Production Release,   lead: C04, does: "Prepare release and rollback; Ramesh approves every production release" }
+  W06: { name: Onboarding,           lead: C05, does: "Set up a university's master data, users and K03 documents" }
+  W07: { name: Support,              lead: C05, does: "Ticket -> work order -> fix verified in staging -> close" }
+  W08: { name: Reporting,            lead: C06, does: "Weekly metrics: work orders without manual routing, auto-recovered runs, human decisions, cost per verified change" }
+integrations:
+  T01: { name: Git,                       how: "GitHub repository munisekharv-ai/university-erp; branches wo/WO-nnnn-*; git worktrees" }
+  T02: { name: Work Orders,               how: "ops/work-orders/WO-nnnn.json, created and updated by scripts/wo.sh" }
+  T03: { name: CI/CD,                     how: ".github/workflows/ci.yml on every pull request and push to main" }
+  T04: { name: Artifacts,                 how: "CI uploads evidence-WO-nnnn-<sha> (test reports, acceptance log, manifest) for 90 days" }
+  T05: { name: Staging and Observability, how: "Planned for Week 8 (docker-compose stack + health and logs)" }
+  T06: { name: Knowledge Retrieval,       how: "ops/knowledge/retrieve.py over ops/knowledge/collections.yml" }
+knowledge:
+  K01: Product and Architecture
+  K02: Engineering and Operations
+  K03: University Implementation and Support
