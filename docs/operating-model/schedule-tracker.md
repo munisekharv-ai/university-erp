@@ -7,7 +7,7 @@ Kickoff: **Fri 11 Dec 2026** (confirmed by Ramesh). Human approver for policy ex
 | Week | Dates | Workstream | Lead agent | Status |
 |---|---|---|---|---|
 | 1 | 11 Dec – 17 Dec | Scope and authority | Coordinator + R&D | **Done** 14 Dec: roles, authority, acceptance tests agreed |
-| 2 | 18 Dec – 24 Dec | Repository and work orders (T01, T02) | Repository + Coordinator | Blocked: waiting on which GitHub repository to use |
+| 2 | 18 Dec – 24 Dec | Repository and work orders (T01, T02) | Repository + Coordinator | In progress: repository `munisekharv-ai/university-erp` live; pilot pushed on branch `feature/m08-m09-exams-results-pilot`. Worktrees and work-order registry still to do |
 | 3 | 25 Dec – 31 Dec | CI and evidence storage (T03, T04) | Quality and Release + Repository | Not started |
 | 4 | 1 Jan – 7 Jan | Knowledge retrieval (T06, K01–K03) | R&D + Repository | Not started |
 | 5 | 8 Jan – 14 Jan | Pilot design (W01, W02) | R&D + M08 + M09 | **Done early** 14 Dec: approved-marks contract, result versioning, traceability |
@@ -39,4 +39,4 @@ Kickoff: **Fri 11 Dec 2026** (confirmed by Ramesh). Human approver for policy ex
 - **Sat 12 Dec 2026 (W1 D2):** No reply yet on the human approver or kickoff date. Week 1 drafts unchanged. Week 2 (Git and work orders) needs a GitHub repository attached to the project; none is attached yet.
 - **Sun 13 Dec 2026 (W1 D3):** No change. Still waiting on the human approver, kickoff date, and a GitHub repository for Week 2.
 - **Mon 14 Dec 2026 (W1 D4):** No change. Still waiting on the human approver, kickoff date, and a GitHub repository for Week 2 (starts Fri 18 Dec).
-- **Mon 14 Dec 2026 (W1 D4, later):** Ramesh asked to continue the remaining work and confirmed Ramesh as the approver and 11 Dec as kickoff. Built the pilot directly in `erp/`: M08 Examinations and Digital Evaluation (V3 migration, `exam` package, Examinations and My evaluation screens) and M09 Results (`result` package, Results and My results screens). `scripts/pilot-acceptance.sh` passes 31/31 checks covering AT1–AT8. Weeks 2–4 and 8 (Git, CI, knowledge retrieval, staging) need the GitHub repository and hosting; the coordinator is confirming which repository.
+- **Mon 14 Dec 2026 (W1 D4, later):** Ramesh asked to continue the remaining work and confirmed Ramesh as the approver and 11 Dec as kickoff. Built the pilot directly in `erp/`: M08 Examinations and Digital Evaluation (V3 migration, `exam` package, Examinations and My evaluation screens) and M09 Results (`result` package, Results and My results screens). `scripts/pilot-acceptance.sh` passes 31/31 checks covering AT1–AT8. Weeks 2–4 and 8 (Git, CI, knowledge retrieval, staging) need the GitHub repository and hosting; the repository `munisekharv-ai/university-erp` went live the same morning and the pilot was pushed to branch `feature/m08-m09-exams-results-pilot` for Ramesh to review.
