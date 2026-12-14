@@ -26,7 +26,7 @@ jobs:
       DB_URL: jdbc:postgresql://localhost:5432/erp
       ERP_JWT_SECRET: ci-only-secret-ci-only-secret-ci-only-secret-0123456789
       ERP_FAULT_INJECTION: "true"
-      ERP_RESULTS_RETRY_MS: "5000"
+      ERP_RESULTS_RETRY_MS: "20000"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -51,12 +51,18 @@ jobs:
 
       - name: Start backend
         run: |
-          java -jar backend/target/erp-backend-*.jar > backend.log 2>&1 &
+          nohup java -jar backend/target/erp-backend-*.jar >> backend.log 2>&1 &
           for i in $(seq 1 60); do curl -sf localhost:8080/actuator/health && exit 0; sleep 2; done
           cat backend.log; exit 1
 
       - name: Acceptance tests (AT1-AT8)
         run: bash scripts/pilot-acceptance.sh 2>&1 | tee acceptance.log; exit ${PIPESTATUS[0]}
+
+      - name: Restart recovery drill (Week 9)
+        env:
+          API: http://localhost:8080/api
+          RESTART_CMD: "pkill -f 'erp-backend-.*jar'; sleep 3; nohup java -jar backend/target/erp-backend-*.jar >> backend.log 2>&1 &"
+        run: bash scripts/drill-restart.sh 2>&1 | tee drill.log; exit ${PIPESTATUS[0]}
 
       - name: Collect evidence
         id: evidence

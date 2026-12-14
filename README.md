@@ -85,8 +85,18 @@ Start the backend with failure injection on (staging only), then run the script.
 
 ```bash
 ERP_FAULT_INJECTION=true ERP_RESULTS_RETRY_MS=5000 mvn -f backend spring-boot:run   # or set both in docker-compose.yml
-bash scripts/pilot-acceptance.sh        # needs curl and jq; expects "31 passed, 0 failed"
+bash scripts/pilot-acceptance.sh        # needs curl and jq; expects "32 passed, 0 failed"
 ```
+
+### Staging and failure drills
+
+```bash
+docker compose -p erp-staging -f docker-compose.yml -f docker-compose.staging.yml up -d --build   # app :3001, API :8081
+API=http://localhost:8081/api bash scripts/staging-verify.sh   # health + acceptance + metrics -> evidence/staging-verification.json
+API=http://localhost:8081/api bash scripts/drill-restart.sh     # kill the backend mid-release and check recovery
+```
+
+Operations runbook: [docs/runbooks/m08-m09-operations.md](docs/runbooks/m08-m09-operations.md). Work orders: [ops/work-orders/README.md](ops/work-orders/README.md). Knowledge search: `python3 -I ops/knowledge/retrieve.py --selftest`.
 
 ## API overview
 

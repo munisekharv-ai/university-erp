@@ -13,7 +13,7 @@ integrations:
   T02: { name: Work Orders,               how: "ops/work-orders/WO-nnnn.json, created and updated by scripts/wo.sh" }
   T03: { name: CI/CD,                     how: ".github/workflows/ci.yml on every pull request and push to main" }
   T04: { name: Artifacts,                 how: "CI uploads evidence-WO-nnnn-<sha> (test reports, acceptance log, manifest) for 90 days" }
-  T05: { name: Staging and Observability, how: "Planned for Week 8 (docker-compose stack + health and logs)" }
+  T05: { name: Staging and Observability, how: "docker-compose.staging.yml; /actuator/health results component; erp.results.* metrics; JSON logs; scripts/staging-verify.sh" }
   T06: { name: Knowledge Retrieval,       how: "ops/knowledge/retrieve.py over ops/knowledge/collections.yml" }
 knowledge:
   K01: Product and Architecture

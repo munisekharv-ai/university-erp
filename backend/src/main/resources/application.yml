@@ -26,8 +26,12 @@ erp:
   results:
     max-attempts: ${ERP_RESULTS_MAX_ATTEMPTS:3}
     retry-delay-ms: ${ERP_RESULTS_RETRY_MS:30000}
+    retry-initial-delay-ms: ${ERP_RESULTS_RETRY_INITIAL_MS:5000}
 management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: ${ERP_ACTUATOR_ENDPOINTS:health,info}
+  endpoint:
+    health:
+      show-details: ${ERP_HEALTH_DETAILS:never}
