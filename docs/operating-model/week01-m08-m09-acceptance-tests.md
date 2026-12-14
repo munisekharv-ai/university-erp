@@ -1,4 +1,4 @@
-# Week 1: M08 → M09 pilot acceptance tests (draft)
+# Week 1: M08 → M09 pilot acceptance tests (agreed; all passing 14 Dec 2026)
 
 All data is synthetic. The pilot ends in staging.
 
@@ -14,3 +14,9 @@ All data is synthetic. The pilot ends in staging.
 | AT8 | Any step above | It changes data | An audit-log row exists for the change |
 
 Contract fields to agree in Week 5: `releaseId`, `examId`, `courseId`, `studentId`, `marksVersion`, `parts[{questionPartId, segmentId, marks, maxMarks}]`, `approvedBy`, `approvedAt`.
+
+## Status
+
+Implemented and automated in `scripts/pilot-acceptance.sh` (31 checks, all passing on 14 Dec 2026 against PostgreSQL 16).
+AT1–AT8 each have at least one check; extra checks cover role rules (evaluator cannot approve, students see only their own records) and marks above a part maximum.
+The contract fields above are implemented as `award_release` + `award_release_line` (release → student → approved-marks version) and `marks_approval_part` (question part → segment → marks).
