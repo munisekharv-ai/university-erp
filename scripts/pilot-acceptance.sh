@@ -96,7 +96,7 @@ check "AT7 other students' results created despite the failure" "$(jq length <<<
 call $COE GET /results/releases
 check "AT7 release marked PARTIAL with the error logged" "$(jq -r ".[]|select(.releaseId==$REL1)|.status+\" \"+(.errors|length|tostring)" <<<"$BODY")" "PARTIAL 1"
 echo "        waiting for automatic retry..."
-for i in $(seq 1 20); do sleep 2; call $COE GET /results/releases; st=$(jq -r ".[]|select(.releaseId==$REL1)|.status" <<<"$BODY"); [[ $st == PROCESSED ]] && break; done
+for i in $(seq 1 45); do sleep 2; call $COE GET /results/releases; st=$(jq -r ".[]|select(.releaseId==$REL1)|.status" <<<"$BODY"); [[ $st == PROCESSED ]] && break; done
 check "AT7 retry within policy recovered the release" "$st $(jq -r ".[]|select(.releaseId==$REL1)|.attempts" <<<"$BODY")" "PROCESSED 2"
 call $COE GET "/results?examId=$EXAM"
 check "AT3 one result per student, version 1" "$(jq -r '[.[].version]|join(",")' <<<"$BODY")" "1,1,1"
@@ -108,6 +108,9 @@ call $COE POST /results/releases/$REL1/process; call $COE POST /results/releases
 check "AT4 replay returns PROCESSED" "$(jq -r .status <<<"$BODY")" "PROCESSED"
 call $COE GET "/results?examId=$EXAM&includeSuperseded=true"
 check "AT4 still exactly 3 results" "$(jq length <<<"$BODY")" "3"
+
+call $COE POST /exams/$EXAM/release '{"reason":"accidental second click"}'
+check "AT4 releasing again with no changes is refused (no duplicate release)" "$CODE" "409"
 
 echo "== AT5 traceability"
 call $COE GET /results/$R1/trace

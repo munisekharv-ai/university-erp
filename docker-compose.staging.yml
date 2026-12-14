@@ -1,0 +1,38 @@
+# Staging (T05): a separate stack next to the local one, with failure drills and observability switched on.
+#   Start:  docker compose -p erp-staging -f docker-compose.yml -f docker-compose.staging.yml up -d --build
+#   Verify: API=http://localhost:8081/api bash scripts/staging-verify.sh
+#   Drill:  API=http://localhost:8081/api bash scripts/drill-restart.sh
+#   Logs:   docker compose -p erp-staging logs -f backend      (JSON lines, ECS format)
+#   Stop:   docker compose -p erp-staging -f docker-compose.yml -f docker-compose.staging.yml down -v
+# Synthetic data only. Never point staging at a real university's database.
+services:
+  postgres:
+    ports: !override
+      - "5433:5432"
+    volumes: !override
+      - erp-staging-pg:/var/lib/postgresql/data
+
+  backend:
+    environment:
+      ERP_FAULT_INJECTION: "true"
+      ERP_RESULTS_RETRY_MS: "20000"
+      ERP_RESULTS_RETRY_INITIAL_MS: "5000"
+      ERP_HEALTH_DETAILS: always
+      ERP_ACTUATOR_ENDPOINTS: health,info,metrics
+      LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
+      ERP_CORS_ORIGINS: http://localhost:3001
+    ports: !override
+      - "8081:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8080' || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 30
+      start_period: 30s
+
+  frontend:
+    ports: !override
+      - "3001:80"
+
+volumes:
+  erp-staging-pg:

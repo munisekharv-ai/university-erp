@@ -28,7 +28,7 @@ public class ReleaseConsumer {
         }
     }
 
-    @Scheduled(fixedDelayString = "${erp.results.retry-delay-ms:30000}", initialDelayString = "${erp.results.retry-delay-ms:30000}")
+    @Scheduled(fixedDelayString = "${erp.results.retry-delay-ms:30000}", initialDelayString = "${erp.results.retry-initial-delay-ms:5000}")
     public void retryPending() {
         for (Long id : results.retryable()) {
             try {
