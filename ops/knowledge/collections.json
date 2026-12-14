@@ -1,0 +1,5 @@
+{
+  "K01": { "name": "Product and Architecture", "sources": ["README.md", "docs/product/*.md", "docs/phase1-schema.md", "docs/operating-model/week01-m08-m09-acceptance-tests.md", "backend/src/main/resources/db/migration/*.sql"], "institution": "*" },
+  "K02": { "name": "Engineering and Operations", "sources": ["docs/operating-model/*.md", "docs/runbooks/*.md", "ops/work-orders/README.md", "ops/*.yml", ".github/workflows/*.yml"], "institution": "*" },
+  "K03": { "name": "University Implementation and Support", "sources": ["ops/knowledge/k03/**/*.md"], "requiresApproval": true }
+}

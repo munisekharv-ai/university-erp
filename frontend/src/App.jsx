@@ -7,6 +7,10 @@ import Users from './pages/Users'
 import Approvals from './pages/Approvals'
 import AuditLog from './pages/AuditLog'
 import Profile from './pages/Profile'
+import Examinations from './pages/Examinations'
+import Evaluation from './pages/Evaluation'
+import Results from './pages/Results'
+import MyResults from './pages/MyResults'
 
 export default function App() {
   const { user, loading, logout, hasRole } = useAuth()
@@ -17,6 +21,10 @@ export default function App() {
     { to: '/', label: 'Dashboard', show: true },
     { to: '/master', label: 'Master data', show: true },
     { to: '/approvals', label: 'Approvals', show: true },
+    { to: '/exams', label: 'Examinations', show: hasRole('ADMIN', 'COE', 'REGISTRAR', 'AUDITOR', 'HOD', 'DEAN') },
+    { to: '/evaluation', label: 'My evaluation', show: hasRole('EVALUATOR') },
+    { to: '/results', label: 'Results', show: hasRole('ADMIN', 'COE', 'REGISTRAR', 'AUDITOR', 'HOD', 'DEAN') },
+    { to: '/my-results', label: 'My results', show: hasRole('STUDENT') },
     { to: '/users', label: 'Users & roles', show: hasRole('ADMIN') },
     { to: '/audit', label: 'Audit trail', show: hasRole('ADMIN', 'AUDITOR') },
   ]
@@ -42,6 +50,10 @@ export default function App() {
           <Route path="/approvals" element={<Approvals />} />
           <Route path="/users" element={hasRole('ADMIN') ? <Users /> : <Navigate to="/" />} />
           <Route path="/audit" element={hasRole('ADMIN', 'AUDITOR') ? <AuditLog /> : <Navigate to="/" />} />
+          <Route path="/exams/:examId?" element={<Examinations />} />
+          <Route path="/evaluation" element={<Evaluation />} />
+          <Route path="/results" element={<Results />} />
+          <Route path="/my-results" element={<MyResults />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>

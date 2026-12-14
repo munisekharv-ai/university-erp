@@ -1,4 +1,4 @@
-# University ERP: Phase 1 Foundation
+# University ERP: Foundation + Exams → Results pilot
 
 React (Vite) frontend, Spring Boot 4.2 backend (Java 21), PostgreSQL 16, Flyway migrations.
 
@@ -12,6 +12,16 @@ Phase 1 delivers the shared platform services that every later module (Admission
 | Audit | Append-only audit log of every change and sign-in (PostgreSQL trigger blocks UPDATE/DELETE), searchable by record, user. |
 
 Table definitions: [docs/phase1-schema.md](docs/phase1-schema.md).
+
+### Pilot: M08 Examinations and Digital Evaluation → M09 Results and Academic Records
+
+| Module | What is built |
+|---|---|
+| M08 Examinations | Exams with question parts and max marks, student registration with hall tickets, answer-script scanning, question-wise segmentation into page ranges, evaluator assignment, part-by-part mark entry by the assigned evaluator only, approval by the Controller of Examinations (never the evaluator) into an immutable versioned snapshot, revaluation (reopen → re-mark → approval v2), and award release that is refused until every script is approved. |
+| M09 Results | Consumes each release through an inbox (duplicate delivery is a no-op), writes one versioned result per student in its own transaction (one failure does not block others), retries failed students automatically (3 attempts by default), supersedes the old version on revaluation, 10-point grades, SGPA/CGPA, and a trace from every result to its release, approved-marks version, question-part marks and answer segments. |
+
+New role: `COE` (Controller of Examinations). Screens: **Examinations**, **My evaluation** (evaluators), **Results** (with release processing), **My results** (students).
+Approved marks and releases are append-only in the database. Acceptance tests: [docs/operating-model/week01-m08-m09-acceptance-tests.md](docs/operating-model/week01-m08-m09-acceptance-tests.md), run with `scripts/pilot-acceptance.sh` (see below).
 
 ## Run locally
 
@@ -64,7 +74,29 @@ Data is kept in the Docker volume `erp-pg` between restarts. `docker compose dow
 | `ERP_JWT_SECRET` | dev-only value | **Set a random 32+ character secret in every real environment** |
 | `ERP_JWT_TTL` | `480` | Token lifetime in minutes |
 | `ERP_ADMIN_PASSWORD` | `Admin@123` | Password for the first admin account |
+| `ERP_RESULTS_MAX_ATTEMPTS` | `3` | Automatic attempts per award release before it needs a human |
+| `ERP_RESULTS_RETRY_MS` | `30000` | How often unfinished releases are retried |
+| `ERP_FAULT_INJECTION` | `false` | Staging-only failure drill for result generation. Never enable in production |
 | `ERP_CORS_ORIGINS` | `http://localhost:5173` | Allowed frontend origins |
+
+### Run the pilot acceptance tests
+
+Start the backend with failure injection on (staging only), then run the script. It creates its own synthetic course, users and exam.
+
+```bash
+ERP_FAULT_INJECTION=true ERP_RESULTS_RETRY_MS=5000 mvn -f backend spring-boot:run   # or set both in docker-compose.yml
+bash scripts/pilot-acceptance.sh        # needs curl and jq; expects "32 passed, 0 failed"
+```
+
+### Staging and failure drills
+
+```bash
+docker compose -p erp-staging -f docker-compose.yml -f docker-compose.staging.yml up -d --build   # app :3001, API :8081
+API=http://localhost:8081/api bash scripts/staging-verify.sh   # health + acceptance + metrics -> evidence/staging-verification.json
+API=http://localhost:8081/api bash scripts/drill-restart.sh     # kill the backend mid-release and check recovery
+```
+
+Operations runbook: [docs/runbooks/m08-m09-operations.md](docs/runbooks/m08-m09-operations.md). Work orders: [ops/work-orders/README.md](ops/work-orders/README.md). Knowledge search: `python3 -I ops/knowledge/retrieve.py --selftest`.
 
 ## API overview
 
@@ -74,6 +106,9 @@ Data is kept in the Docker volume `erp-pg` between restarts. `docker compose dow
 | Master data | `GET/POST /api/master/{campuses,schools,departments,programs,regulations,courses,academic-years}`, `GET/PUT/DELETE .../{id}`, `GET /api/master/academic-years/current`, `GET /api/master/summary` |
 | Users (ADMIN) | `GET/POST /api/admin/users`, `PUT /api/admin/users/{id}`, `POST /api/admin/users/{id}/reset-password`, `GET /api/admin/roles` |
 | Workflow | `GET/POST /api/workflow/definitions`, `POST /api/workflow/requests`, `GET /api/workflow/requests/{inbox,mine}`, `GET /api/workflow/requests/{id}[/history]`, `POST /api/workflow/requests/{id}/{approve,reject,cancel}` |
+| Exams (COE) | `GET/POST /api/exams`, `GET /api/exams/{id}`, `GET/POST /api/exams/{id}/registrations`, `POST /api/exams/{id}/scripts`, `PUT /api/exams/scripts/{id}/segments`, `POST /api/exams/scripts/assign`, `POST /api/exams/scripts/{id}/{approve,reopen}`, `POST /api/exams/{id}/release`, `GET /api/exams/{id}/releases` |
+| Evaluation (EVALUATOR) | `GET /api/exams/scripts/mine`, `GET /api/exams/scripts/{id}`, `PUT /api/exams/scripts/{id}/marks` |
+| Results | `GET /api/results?examId=&includeSuperseded=`, `GET /api/results/{id}/trace`, `GET /api/results/students/{id}`, `GET /api/results/me`, `GET /api/results/releases`, `POST /api/results/releases/{id}/process`, `POST /api/results/releases/{id}/reset-attempts` (ADMIN), `POST /api/results/fault-injection` (ADMIN, staging only) |
 | Audit (ADMIN, AUDITOR) | `GET /api/audit?entityType=&entityId=&actor=&page=&size=` |
 
 Master-data writes need ADMIN or REGISTRAR. Reads need any signed-in user.
