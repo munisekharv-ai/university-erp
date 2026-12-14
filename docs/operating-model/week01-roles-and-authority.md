@@ -1,4 +1,4 @@
-# Week 1: Role registry and approval authority (draft)
+# Week 1: Role registry and approval authority (agreed 14 Dec 2026)
 
 ## 27 agent roles
 
@@ -38,7 +38,9 @@ Every module agent: owns its own package (`edu.university.erp.<module>`), its ow
 | Design / cross-module contract | R&D + both affected module agents |
 | Pull request merge to `main` | Quality and Release (checks green) then Coordinator |
 | Staging deploy | Quality and Release |
-| Policy exception (retry limit, skipped check, scope change) | **Designated human** |
-| Production release | **Designated human** (always) |
+| Policy exception (retry limit, skipped check, scope change) | **Ramesh** |
+| Production release | **Ramesh** (always) |
 
-Open question for Ramesh: who is the designated human approver, and is there a backup?
+Designated human approver: **Ramesh** (confirmed 14 Dec 2026). No backup named yet.
+
+In the application, the policy exception "give a failed award release more attempts" is ADMIN-only (`POST /api/results/releases/{id}/reset-attempts`).

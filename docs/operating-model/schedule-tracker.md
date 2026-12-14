@@ -1,19 +1,19 @@
 # Implementation schedule tracker
 
-Kickoff assumed: **Fri 11 Dec 2026** (first daily run of the Schedule routine). Change this date and the ranges below if kickoff was different.
+Kickoff: **Fri 11 Dec 2026** (confirmed by Ramesh). Human approver for policy exceptions and production releases: **Ramesh**.
 
 ## Phase 1: Build and demonstrate the operating model
 
 | Week | Dates | Workstream | Lead agent | Status |
 |---|---|---|---|---|
-| 1 | 11 Dec – 17 Dec | Scope and authority | Coordinator + R&D | In progress: drafts ready for review |
-| 2 | 18 Dec – 24 Dec | Repository and work orders (T01, T02) | Repository + Coordinator | Not started |
+| 1 | 11 Dec – 17 Dec | Scope and authority | Coordinator + R&D | **Done** 14 Dec: roles, authority, acceptance tests agreed |
+| 2 | 18 Dec – 24 Dec | Repository and work orders (T01, T02) | Repository + Coordinator | In progress: repository `munisekharv-ai/university-erp` live; pilot pushed on branch `feature/m08-m09-exams-results-pilot`. Worktrees and work-order registry still to do |
 | 3 | 25 Dec – 31 Dec | CI and evidence storage (T03, T04) | Quality and Release + Repository | Not started |
 | 4 | 1 Jan – 7 Jan | Knowledge retrieval (T06, K01–K03) | R&D + Repository | Not started |
-| 5 | 8 Jan – 14 Jan | Pilot design (W01, W02) | R&D + M08 + M09 | Not started |
-| 6–7 | 15 Jan – 28 Jan | Parallel implementation (W03) | M08 + M09 | Not started |
+| 5 | 8 Jan – 14 Jan | Pilot design (W01, W02) | R&D + M08 + M09 | **Done early** 14 Dec: approved-marks contract, result versioning, traceability |
+| 6–7 | 15 Jan – 28 Jan | Parallel implementation (W03) | M08 + M09 | **Done early** 14 Dec: M08 + M09 built, AT1–AT8 pass (31/31) |
 | 8 | 29 Jan – 4 Feb | Staging integration (T05, W04) | Quality and Release | Not started |
-| 9 | 5 Feb – 11 Feb | Failure recovery | Coordinator + Quality and Release | Not started |
+| 9 | 5 Feb – 11 Feb | Failure recovery | Coordinator + Quality and Release | Partly done: injected failure retried within policy, no duplicates. CI failure and coordinator restart still to do |
 | 10 | 12 Feb – 18 Feb | Onboarding and support (W06, W07) | Customer Operations | Not started |
 | 11 | 19 Feb – 25 Feb | Release rehearsal and reporting (W05, W08) | Quality and Release + Business Operations | Not started |
 | 12 | 26 Feb – 4 Mar | End-to-end demonstration | Coordinator | Not started |
@@ -31,7 +31,7 @@ Kickoff assumed: **Fri 11 Dec 2026** (first daily run of the Schedule routine). 
 
 | Week | Work orders done without manual routing | Failed runs auto-recovered | Human decisions | Compute cost per verified change |
 |---|---:|---:|---:|---:|
-| 1 | n/a (no work-order registry yet) | n/a | 0 | n/a |
+| 1 | n/a (no work-order registry yet) | 1 (injected, AT7) | 3 (approver, kickoff, repository) | n/a |
 
 ## Daily log
 
@@ -39,3 +39,4 @@ Kickoff assumed: **Fri 11 Dec 2026** (first daily run of the Schedule routine). 
 - **Sat 12 Dec 2026 (W1 D2):** No reply yet on the human approver or kickoff date. Week 1 drafts unchanged. Week 2 (Git and work orders) needs a GitHub repository attached to the project; none is attached yet.
 - **Sun 13 Dec 2026 (W1 D3):** No change. Still waiting on the human approver, kickoff date, and a GitHub repository for Week 2.
 - **Mon 14 Dec 2026 (W1 D4):** No change. Still waiting on the human approver, kickoff date, and a GitHub repository for Week 2 (starts Fri 18 Dec).
+- **Mon 14 Dec 2026 (W1 D4, later):** Ramesh asked to continue the remaining work and confirmed Ramesh as the approver and 11 Dec as kickoff. Built the pilot directly in `erp/`: M08 Examinations and Digital Evaluation (V3 migration, `exam` package, Examinations and My evaluation screens) and M09 Results (`result` package, Results and My results screens). `scripts/pilot-acceptance.sh` passes 31/31 checks covering AT1–AT8. Weeks 2–4 and 8 (Git, CI, knowledge retrieval, staging) need the GitHub repository and hosting; the repository `munisekharv-ai/university-erp` went live the same morning and the pilot was pushed to branch `feature/m08-m09-exams-results-pilot` for Ramesh to review.

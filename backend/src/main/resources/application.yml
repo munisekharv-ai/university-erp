@@ -20,6 +20,12 @@ erp:
     ttl-minutes: ${ERP_JWT_TTL:480}
   cors:
     allowed-origins: ${ERP_CORS_ORIGINS:http://localhost:5173}
+  pilot:
+    # Staging-only failure injection for recovery drills. Never enable in production.
+    fault-injection: ${ERP_FAULT_INJECTION:false}
+  results:
+    max-attempts: ${ERP_RESULTS_MAX_ATTEMPTS:3}
+    retry-delay-ms: ${ERP_RESULTS_RETRY_MS:30000}
 management:
   endpoints:
     web:
