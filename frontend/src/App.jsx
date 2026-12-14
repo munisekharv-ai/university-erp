@@ -1,0 +1,51 @@
+import { Navigate, NavLink, Route, Routes } from 'react-router-dom'
+import { useAuth } from './auth'
+import Login from './pages/Login'
+import Dashboard from './pages/Dashboard'
+import MasterData from './pages/MasterData'
+import Users from './pages/Users'
+import Approvals from './pages/Approvals'
+import AuditLog from './pages/AuditLog'
+import Profile from './pages/Profile'
+
+export default function App() {
+  const { user, loading, logout, hasRole } = useAuth()
+  if (loading) return <div className="center">Loading…</div>
+  if (!user) return <Login />
+
+  const nav = [
+    { to: '/', label: 'Dashboard', show: true },
+    { to: '/master', label: 'Master data', show: true },
+    { to: '/approvals', label: 'Approvals', show: true },
+    { to: '/users', label: 'Users & roles', show: hasRole('ADMIN') },
+    { to: '/audit', label: 'Audit trail', show: hasRole('ADMIN', 'AUDITOR') },
+  ]
+
+  return (
+    <div className="shell">
+      <aside className="sidebar">
+        <div className="brand">University ERP</div>
+        <nav>
+          {nav.filter((n) => n.show).map((n) => (
+            <NavLink key={n.to} to={n.to} end={n.to === '/'}>{n.label}</NavLink>
+          ))}
+        </nav>
+        <div className="sidebar-foot">
+          <NavLink to="/profile">{user.fullName}</NavLink>
+          <button className="link" onClick={logout}>Sign out</button>
+        </div>
+      </aside>
+      <main className="content">
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/master/:entity?" element={<MasterData />} />
+          <Route path="/approvals" element={<Approvals />} />
+          <Route path="/users" element={hasRole('ADMIN') ? <Users /> : <Navigate to="/" />} />
+          <Route path="/audit" element={hasRole('ADMIN', 'AUDITOR') ? <AuditLog /> : <Navigate to="/" />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="*" element={<Navigate to="/" />} />
+        </Routes>
+      </main>
+    </div>
+  )
+}

@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: university-erp
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/erp}
+    username: ${DB_USER:erp}
+    password: ${DB_PASSWORD:erp}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+server:
+  port: ${PORT:8080}
+erp:
+  jwt:
+    # 256-bit+ secret; override with ERP_JWT_SECRET in every real environment
+    secret: ${ERP_JWT_SECRET:change-me-dev-only-secret-change-me-dev-only-secret-0123456789}
+    ttl-minutes: ${ERP_JWT_TTL:480}
+  cors:
+    allowed-origins: ${ERP_CORS_ORIGINS:http://localhost:5173}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
