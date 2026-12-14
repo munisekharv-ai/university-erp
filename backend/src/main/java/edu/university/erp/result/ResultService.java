@@ -1,6 +1,7 @@
 package edu.university.erp.result;
 
 import edu.university.erp.common.NotFoundException;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -23,11 +24,13 @@ public class ResultService {
     private final JdbcClient db;
     private final ResultWriter writer;
     private final int maxAttempts;
+    private final MeterRegistry metrics;
 
-    public ResultService(JdbcClient db, ResultWriter writer, @Value("${erp.results.max-attempts:3}") int maxAttempts) {
+    public ResultService(JdbcClient db, ResultWriter writer, @Value("${erp.results.max-attempts:3}") int maxAttempts, MeterRegistry metrics) {
         this.db = db;
         this.writer = writer;
         this.maxAttempts = maxAttempts;
+        this.metrics = metrics;
     }
 
     public void receive(Long releaseId) {
@@ -64,6 +67,9 @@ public class ResultService {
                     processed_at = CASE WHEN ? = 'PROCESSED' THEN now() ELSE processed_at END
                 WHERE release_id = ?""")
                 .params(status, attempt, lastError == null ? null : ResultWriter.truncate(lastError), status, releaseId).update();
+        metrics.counter("erp.results.created").increment(created);
+        metrics.counter("erp.results.failures").increment(failed);
+        metrics.counter("erp.results.release.attempts", "outcome", status).increment();
         log.info("Release {} attempt {}: {} created, {} unchanged, {} failed -> {}", releaseId, attempt, created, unchanged, failed, status);
         Map<String, Object> out = inbox(releaseId);
         out.put("created", created);
@@ -74,6 +80,12 @@ public class ResultService {
 
     /** Releases that still need work and have attempts left. */
     public List<Long> retryable() {
+        // A release committed by M08 whose hand-off was lost (process died before the after-commit listener ran)
+        // has no inbox row yet: the award_release table itself acts as the outbox.
+        db.sql("""
+                INSERT INTO result_release_inbox (release_id)
+                SELECT a.id FROM award_release a WHERE NOT EXISTS (SELECT 1 FROM result_release_inbox i WHERE i.release_id = a.id)
+                ON CONFLICT (release_id) DO NOTHING""").update();
         return db.sql("SELECT release_id FROM result_release_inbox WHERE status IN ('RECEIVED','PARTIAL') AND attempts < ? ORDER BY release_id")
                 .param(maxAttempts).query(Long.class).list();
     }

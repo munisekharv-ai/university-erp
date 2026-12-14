@@ -14,3 +14,11 @@ COE opens the script, enters a reason and presses **Reopen for revaluation**. Th
 
 ## Failure drill (staging only)
 Start the backend with `ERP_FAULT_INJECTION=true`, then `POST /api/results/fault-injection {"studentId": N, "times": 1}` as ADMIN before a release. Never enable in production.
+
+## Staging (Week 8)
+Start: `docker compose -p erp-staging -f docker-compose.yml -f docker-compose.staging.yml up -d --build` (app on http://localhost:3001, API on 8081, database on 5433, its own volume).
+Verify: `API=http://localhost:8081/api bash scripts/staging-verify.sh` runs health, AT1–AT8 and metrics, and writes `evidence/staging-verification.json`.
+Observe: `/actuator/health` shows a `results` component with release counts; any FAILED release turns it DOWN. `/actuator/metrics/erp.results.created`, `erp.results.failures` and `erp.results.release.attempts` need an ADMIN token. Logs are JSON lines (ECS).
+
+## Restart drill (Week 9)
+`API=http://localhost:8081/api bash scripts/drill-restart.sh` kills the backend while a release is half processed, then checks that it resumes from the inbox within the retry policy, with no duplicate results and no duplicate release. If the backend dies before handing a release to Results at all, the retry timer finds the release in `award_release` and processes it.

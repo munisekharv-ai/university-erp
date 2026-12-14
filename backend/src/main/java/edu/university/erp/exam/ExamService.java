@@ -219,6 +219,16 @@ public class ExamService {
             String sample = pending.stream().limit(5).map(r -> r.get("hall_ticket_no") + " (" + r.get("status") + ")").collect(Collectors.joining(", "));
             throw new BusinessException(pending.size() + " of " + registered + " scripts are not approved yet: " + sample + ". Nothing was released.");
         }
+        // Duplicate-release guard: a release must carry at least one approval version not already released.
+        long changed = db.sql("""
+                SELECT count(*) FROM exam_registration r JOIN answer_script s ON s.registration_id = r.id
+                JOIN marks_approval a ON a.script_id = s.id
+                 AND a.version = (SELECT max(version) FROM marks_approval WHERE script_id = s.id)
+                WHERE r.exam_id = ? AND NOT EXISTS (
+                    SELECT 1 FROM award_release_line l JOIN award_release ar ON ar.id = l.release_id
+                    WHERE ar.exam_id = r.exam_id AND l.approval_id = a.id)""").param(examId).query(Long.class).single();
+        if (changed == 0)
+            throw new BusinessException("Nothing has changed since the last release of this exam; no new release was created.");
         int releaseNo = db.sql("SELECT coalesce(max(release_no), 0) + 1 FROM award_release WHERE exam_id = ?").param(examId).query(Integer.class).single();
         Long releaseId = db.sql("INSERT INTO award_release (exam_id, release_no, released_by, reason) VALUES (?, ?, ?, ?) RETURNING id")
                 .params(examId, releaseNo, actor, reason).query(Long.class).single();
