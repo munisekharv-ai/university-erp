@@ -23,7 +23,7 @@ public final class GradeScale {
         if (p >= 60) return g("B+", 7);
         if (p >= 50) return g("B", 6);
         if (p >= 45) return g("C", 5);
-        if (p >= 40) return g("P", 4);
+        if (p >= 41) return g("P", 4); // DRILL WO-0001: injected defect
         return g("F", 0);
     }
 
