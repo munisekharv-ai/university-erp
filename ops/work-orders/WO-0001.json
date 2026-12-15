@@ -2,7 +2,7 @@
   "id": "WO-0001",
   "title": "CI failure drill",
   "agent": "C04",
-  "status": "BLOCKED",
+  "status": "IN_REVIEW",
   "requestedBy": "Ramesh",
   "branch": "wo/WO-0001-ci-failure-drill",
   "baseRef": "origin/main",
@@ -30,6 +30,12 @@
       "status": "BLOCKED",
       "note": "CI run 49457200288 failed at backend unit tests (GradeScaleTest); evidence-WO-0001-68ed0b2a9f0c",
       "headCommit": "44caf603034204404253f5b5cf63a9de9723e322"
+    },
+    {
+      "at": "2026-12-15T03:44:57Z",
+      "status": "IN_REVIEW",
+      "note": "Resumed after coordinator restart; defect fixed; unit tests pass locally; CI re-run requested",
+      "headCommit": "5c5243fbaee1dd532eeaae080cd49c3d917777f8"
     }
   ]
 }
