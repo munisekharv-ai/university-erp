@@ -109,7 +109,12 @@ cmd_resume() {
   if [[ ! -d $wt ]]; then
     mkdir -p "$WT_ROOT"
     if git -C "$ROOT" show-ref -q --verify "refs/heads/$branch"; then git -C "$ROOT" worktree add -q "$wt" "$branch"
-    else git -C "$ROOT" worktree add -q --track -b "$branch" "$wt" "$ref"; fi
+    else
+      # Plain add + explicit upstream: --track fails in single-branch or shallow clones.
+      git -C "$ROOT" worktree add -q -b "$branch" "$wt" "$ref"
+      git -C "$ROOT" config "branch.$branch.remote" origin
+      git -C "$ROOT" config "branch.$branch.merge" "refs/heads/$branch"
+    fi
   fi
   jq -r '"\(.id) resumed: status \(.status), base \(.baseCommit[0:12]), last step: \(.history[-1].note // .history[-1].status)"' "$wt/$DIR/$id.json"
   echo "worktree $wt  head $(git -C "$wt" rev-parse --short HEAD)"
