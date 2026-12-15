@@ -6,6 +6,7 @@
 #   scripts/wo.sh show WO-0001                                  print one work order
 #   scripts/wo.sh status WO-0001 <STATUS> [note]                OPEN | IN_PROGRESS | IN_REVIEW | VERIFIED | DONE | BLOCKED | CANCELLED
 #   scripts/wo.sh close WO-0001                                 mark DONE and remove its worktree
+#   scripts/wo.sh resume WO-0001                                after a coordinator restart: rebuild the worktree from origin
 #
 # Each work order lives in ops/work-orders/WO-nnnn.json on its own branch wo/WO-nnnn-<slug>,
 # so parallel agents never edit the same file. Worktrees go to $WO_WORKTREES (default ../erp-worktrees).
@@ -96,11 +97,30 @@ cmd_close() {
   [[ -d $wt ]] && git -C "$ROOT" worktree remove "$wt" && echo "worktree $wt removed (branch kept)"
 }
 
+# Coordinator restart: nothing lives only in memory. The work order and its commits are on origin/wo/WO-nnnn-*,
+# so a fresh checkout can pick the same work order up where it stopped (no new id, no new branch).
+cmd_resume() {
+  need_jq
+  local id=${1:?id}
+  git -C "$ROOT" fetch -q origin "+refs/heads/wo/$id-*:refs/remotes/origin/wo/$id-*" 2>/dev/null || true
+  local ref; ref=$(git -C "$ROOT" for-each-ref --format='%(refname:short)' "refs/remotes/origin/wo/$id-*" | head -1)
+  [[ -n $ref ]] || die "$id not found on origin"
+  local branch=${ref#origin/} wt="$WT_ROOT/$id"
+  if [[ ! -d $wt ]]; then
+    mkdir -p "$WT_ROOT"
+    if git -C "$ROOT" show-ref -q --verify "refs/heads/$branch"; then git -C "$ROOT" worktree add -q "$wt" "$branch"
+    else git -C "$ROOT" worktree add -q --track -b "$branch" "$wt" "$ref"; fi
+  fi
+  jq -r '"\(.id) resumed: status \(.status), base \(.baseCommit[0:12]), last step: \(.history[-1].note // .history[-1].status)"' "$wt/$DIR/$id.json"
+  echo "worktree $wt  head $(git -C "$wt" rev-parse --short HEAD)"
+}
+
 case ${1:-} in
   new) shift; cmd_new "$@" ;;
   list) cmd_list ;;
   show) shift; cmd_show "$@" ;;
   status) shift; cmd_status "$@" ;;
   close) shift; cmd_close "$@" ;;
-  *) sed -n '2,13p' "$0"; exit 1 ;;
+  resume) shift; cmd_resume "$@" ;;
+  *) sed -n '2,14p' "$0"; exit 1 ;;
 esac
