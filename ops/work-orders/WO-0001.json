@@ -2,7 +2,7 @@
   "id": "WO-0001",
   "title": "CI failure drill",
   "agent": "C04",
-  "status": "IN_REVIEW",
+  "status": "VERIFIED",
   "requestedBy": "Ramesh",
   "branch": "wo/WO-0001-ci-failure-drill",
   "baseRef": "origin/main",
@@ -36,6 +36,12 @@
       "status": "IN_REVIEW",
       "note": "Resumed after coordinator restart; defect fixed; unit tests pass locally; CI re-run requested",
       "headCommit": "5c5243fbaee1dd532eeaae080cd49c3d917777f8"
+    },
+    {
+      "at": "2026-12-15T03:47:49Z",
+      "status": "VERIFIED",
+      "note": "CI run 49457484159 green; evidence-WO-0001-7854f1fb826b",
+      "headCommit": "0f9033220d71cc4d583f3b6547185631c7ef3d8a"
     }
   ]
 }
