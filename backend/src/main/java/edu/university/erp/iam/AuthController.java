@@ -54,9 +54,10 @@ public class AuthController {
                 .orElseThrow(() -> new NotFoundException("User", CurrentUser.username()));
     }
 
+    /** Returns a fresh token, because the old one may still carry the password-change requirement. */
     @PostMapping("/change-password")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void changePassword(@Valid @RequestBody UserRequests.ChangePassword req) {
-        userService.changeOwnPassword(CurrentUser.username(), req.currentPassword(), req.newPassword());
+    public Map<String, Object> changePassword(@Valid @RequestBody UserRequests.ChangePassword req) {
+        AppUser u = userService.changeOwnPassword(CurrentUser.username(), req.currentPassword(), req.newPassword());
+        return Map.of("accessToken", tokens.issue(u), "tokenType", "Bearer", "expiresIn", tokens.ttlSeconds(), "user", u);
     }
 }

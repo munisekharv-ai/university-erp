@@ -15,7 +15,8 @@ public final class UserRequests {
             @NotNull AppUser.UserType userType,
             @Size(max = 40) String uniqueId,
             Long departmentId,
-            @NotEmpty Set<String> roles) {}
+            @NotEmpty Set<String> roles,
+            Boolean mustChangePassword) {}  // default true: the user must replace the password an admin chose
 
     public record Update(
             @NotBlank @Size(max = 200) String fullName,

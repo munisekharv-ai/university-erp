@@ -19,6 +19,7 @@ public class AppUser extends BaseEntity {
     @Enumerated(EnumType.STRING) @Column(name = "user_type", nullable = false) private UserType userType;
     @Column(name = "unique_id", unique = true) private String uniqueId;
     @Column(name = "department_id") private Long departmentId;
+    @Column(name = "must_change_password", nullable = false) private boolean mustChangePassword;
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "app_user_role",
@@ -40,6 +41,8 @@ public class AppUser extends BaseEntity {
     public void setUniqueId(String uniqueId) { this.uniqueId = uniqueId; }
     public Long getDepartmentId() { return departmentId; }
     public void setDepartmentId(Long departmentId) { this.departmentId = departmentId; }
+    public boolean isMustChangePassword() { return mustChangePassword; }
+    public void setMustChangePassword(boolean v) { this.mustChangePassword = v; }
     public Set<Role> getRoles() { return roles; }
     public void setRoles(Set<Role> roles) { this.roles = roles; }
 }
