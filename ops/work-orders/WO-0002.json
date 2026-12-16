@@ -1,0 +1,22 @@
+{
+  "id": "WO-0002",
+  "title": "Onboard mock university and run support ticket",
+  "agent": "C05",
+  "status": "OPEN",
+  "requestedBy": "Ramesh",
+  "branch": "wo/WO-0002-onboard-mock-university-and-run-support-",
+  "baseRef": "origin/main",
+  "baseCommit": "398decaf24f6a2859fcece5dde1cbd6e136e1811",
+  "createdAt": "2026-12-16T03:43:18Z",
+  "acceptanceChecks": [
+    "Demo University onboarded in staging from a spec file",
+    "A support ticket is raised, fixed, verified in staging and closed"
+  ],
+  "history": [
+    {
+      "at": "2026-12-16T03:43:18Z",
+      "status": "OPEN",
+      "note": "created from origin/main @ 398decaf24f6"
+    }
+  ]
+}
