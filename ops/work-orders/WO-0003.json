@@ -2,7 +2,7 @@
   "id": "WO-0003",
   "title": "Force password change after onboarding or reset",
   "agent": "M02",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Customer Operations (TKT-0001)",
   "branch": "wo/WO-0003-force-password-change-after-onboarding-o",
   "baseRef": "origin/main",
@@ -18,6 +18,12 @@
       "at": "2026-12-16T03:44:32Z",
       "status": "OPEN",
       "note": "created from origin/main @ 398decaf24f6"
+    },
+    {
+      "at": "2026-12-16T03:47:05Z",
+      "status": "VERIFIED",
+      "note": "Staging: 11/11 ticket checks, acceptance 32/32, restart drill 10/10; 16 pre-fix Demo University accounts remediated by admin reset",
+      "headCommit": "0991be3f456a60ccc275728e2e66921fc658e4ac"
     }
   ]
 }
