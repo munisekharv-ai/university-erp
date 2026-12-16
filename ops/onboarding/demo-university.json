@@ -1,0 +1,28 @@
+{
+  "institution": "demo-university",
+  "name": "Demo University (synthetic)",
+  "campus": { "code": "DU-MAIN", "name": "Demo University Main Campus", "address": "1 Synthetic Road" },
+  "schools": [
+    { "code": "DU-SOE", "name": "School of Engineering",
+      "departments": [
+        { "code": "DU-CSE", "name": "Computer Science and Engineering",
+          "programs": [ { "code": "DU-BTCSE", "name": "B.Tech Computer Science", "level": "UG", "durationYears": 4, "totalCredits": 160 } ],
+          "courses": [
+            { "code": "DU-CS201", "title": "Data Structures", "credits": 4, "courseType": "THEORY" },
+            { "code": "DU-CS202", "title": "Database Systems", "credits": 3, "courseType": "THEORY" }
+          ] },
+        { "code": "DU-ECE", "name": "Electronics and Communication",
+          "programs": [ { "code": "DU-BTECE", "name": "B.Tech Electronics", "level": "UG", "durationYears": 4, "totalCredits": 160 } ],
+          "courses": [ { "code": "DU-EC201", "title": "Signals and Systems", "credits": 4, "courseType": "THEORY" } ] }
+      ] }
+  ],
+  "academicYear": { "code": "DU-2026-27", "startDate": "2026-07-01", "endDate": "2027-06-30", "current": true },
+  "users": [
+    { "username": "du.coe", "fullName": "Demo COE", "userType": "STAFF", "uniqueId": "DU-EMP-001", "department": "DU-CSE", "roles": ["COE"] },
+    { "username": "du.eval1", "fullName": "Demo Evaluator One", "userType": "FACULTY", "uniqueId": "DU-EMP-101", "department": "DU-CSE", "roles": ["EVALUATOR", "FACULTY"] },
+    { "username": "du.eval2", "fullName": "Demo Evaluator Two", "userType": "FACULTY", "uniqueId": "DU-EMP-102", "department": "DU-ECE", "roles": ["EVALUATOR", "FACULTY"] },
+    { "username": "du.hod.cse", "fullName": "Demo HOD CSE", "userType": "FACULTY", "uniqueId": "DU-EMP-201", "department": "DU-CSE", "roles": ["HOD", "FACULTY"] }
+  ],
+  "students": { "prefix": "du.stu", "uniquePrefix": "DU26CSE", "count": 12, "department": "DU-CSE" },
+  "initialPassword": "Welcome@2026"
+}

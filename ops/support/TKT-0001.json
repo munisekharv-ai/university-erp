@@ -1,0 +1,39 @@
+{
+  "id": "TKT-0001",
+  "institution": "demo-university",
+  "severity": "HIGH",
+  "summary": "New users can keep the shared onboarding password",
+  "details": "Onboarding created 16 Demo University accounts with one initial password (Welcome@2026). Users can sign in and work indefinitely without changing it; nothing prompts or forces a change. Same after an admin password reset. Reproduced in staging: du.coe signed in with the initial password and created exam DU-CS201-ES.",
+  "status": "CLOSED",
+  "workOrders": [
+    "WO-0003"
+  ],
+  "raisedAt": "2026-12-16T03:44:32Z",
+  "history": [
+    {
+      "at": "2026-12-16T03:44:32Z",
+      "status": "OPEN",
+      "note": "raised"
+    },
+    {
+      "at": "2026-12-16T03:44:32Z",
+      "status": "IN_PROGRESS",
+      "note": "Routed to WO-0003 (identity and access)"
+    },
+    {
+      "at": "2026-12-16T03:45:54Z",
+      "status": "FIX_IN_STAGING",
+      "note": "WO-0003 build deployed to staging (V4 migration applied)"
+    },
+    {
+      "at": "2026-12-16T03:49:35Z",
+      "status": "VERIFIED",
+      "note": "Staging 11/11 ticket checks; CI run 49712881013 green (evidence-WO-0003-8044b67f9d6f)"
+    },
+    {
+      "at": "2026-12-16T03:49:35Z",
+      "status": "CLOSED",
+      "note": "Fix verified in staging; pre-fix accounts remediated. Landing WO-0003 on main is Ramesh's call."
+    }
+  ]
+}
