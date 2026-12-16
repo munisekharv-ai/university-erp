@@ -31,7 +31,7 @@ call $ADMIN POST /master/academic-years "{\"code\":\"AY$RUN\",\"startDate\":\"20
 [[ "$COURSE" =~ ^[0-9]+$ && "$AY" =~ ^[0-9]+$ ]] || { echo "master data setup failed: $BODY"; exit 1; }
 
 mkuser() { # username type role uniqueId
-  call $ADMIN POST /admin/users "{\"username\":\"$1\",\"password\":\"Pilot@12345\",\"fullName\":\"$1\",\"userType\":\"$2\",\"uniqueId\":\"$4\",\"departmentId\":$DEPT,\"roles\":[\"$3\"]}"
+  call $ADMIN POST /admin/users "{\"username\":\"$1\",\"password\":\"Pilot@12345\",\"fullName\":\"$1\",\"userType\":\"$2\",\"uniqueId\":\"$4\",\"departmentId\":$DEPT,\"roles\":[\"$3\"],\"mustChangePassword\":false}"
   jq .id <<<"$BODY"
 }
 mkuser coe$RUN STAFF COE E$RUN-1 >/dev/null

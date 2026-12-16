@@ -18,16 +18,20 @@ export function AuthProvider({ children }) {
     api('/auth/me').then(setUser).catch(logout).finally(() => setLoading(false))
   }, [logout])
 
-  const login = async (username, password) => {
-    const res = await api('/auth/login', { method: 'POST', body: { username, password } })
+  // Stores the token and user from a login or password-change response.
+  const applySession = useCallback((res) => {
     tokenStore.set(res.accessToken)
     setUser(res.user)
+  }, [])
+
+  const login = async (username, password) => {
+    applySession(await api('/auth/login', { method: 'POST', body: { username, password } }))
   }
 
   const roles = new Set((user?.roles ?? []).map((r) => r.code))
   const hasRole = (...codes) => codes.some((c) => roles.has(c))
 
-  return <AuthContext.Provider value={{ user, loading, login, logout, hasRole }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={{ user, loading, login, logout, hasRole, applySession }}>{children}</AuthContext.Provider>
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

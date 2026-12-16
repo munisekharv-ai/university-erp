@@ -33,6 +33,7 @@ public class UserService {
         AppUser u = new AppUser();
         u.setUsername(req.username());
         u.setPasswordHash(encoder.encode(req.password()));
+        u.setMustChangePassword(req.mustChangePassword() == null || req.mustChangePassword());
         apply(u, req.fullName(), req.email(), req.userType(), req.uniqueId(), req.departmentId(), req.roles());
         AppUser saved = users.save(u);
         audit.record("CREATE", "USER", saved.getId(), "username=" + saved.getUsername() + ", roles=" + req.roles());
@@ -54,17 +55,24 @@ public class UserService {
     public void resetPassword(Long id, String newPassword) {
         AppUser u = users.findById(id).orElseThrow(() -> new NotFoundException("User", id));
         u.setPasswordHash(encoder.encode(newPassword));
+        u.setMustChangePassword(true);
         audit.record("RESET_PASSWORD", "USER", id, "username=" + u.getUsername());
     }
 
     @Transactional
-    public void changeOwnPassword(String username, String current, String newPassword) {
+    public AppUser changeOwnPassword(String username, String current, String newPassword) {
         AppUser u = users.findByUsername(username).orElseThrow(() -> new NotFoundException("User", username));
         if (!encoder.matches(current, u.getPasswordHash())) {
             throw new BusinessException("Current password is incorrect");
         }
+        if (encoder.matches(newPassword, u.getPasswordHash())) {
+            throw new BusinessException("Choose a new password that is different from the current one");
+        }
         u.setPasswordHash(encoder.encode(newPassword));
-        audit.record("CHANGE_PASSWORD", "USER", u.getId(), "self-service");
+        boolean wasForced = u.isMustChangePassword();
+        u.setMustChangePassword(false);
+        audit.record("CHANGE_PASSWORD", "USER", u.getId(), wasForced ? "self-service (required change completed)" : "self-service");
+        return u;
     }
 
     private void apply(AppUser u, String fullName, String email, AppUser.UserType type, String uniqueId,

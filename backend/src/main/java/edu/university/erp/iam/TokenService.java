@@ -10,6 +10,9 @@ import java.util.List;
 
 @Service
 public class TokenService {
+    /** True while the user still has an administrator-set password; see PasswordChangeFilter. */
+    public static final String PASSWORD_CHANGE_CLAIM = "pwd_change";
+
     private final JwtEncoder encoder;
     private final JwtProperties props;
 
@@ -28,6 +31,7 @@ public class TokenService {
                 .subject(user.getUsername())
                 .claim("name", user.getFullName())
                 .claim("roles", roles)
+                .claim(PASSWORD_CHANGE_CLAIM, user.isMustChangePassword())
                 .build();
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
         return encoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();

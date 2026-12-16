@@ -3,8 +3,8 @@ import { api } from '../api'
 import { useAuth } from '../auth'
 import { Alert } from '../components/ui'
 
-export default function Profile() {
-  const { user } = useAuth()
+export default function Profile({ required = false }) {
+  const { user, applySession } = useAuth()
   const [form, setForm] = useState({ currentPassword: '', newPassword: '', confirm: '' })
   const [msg, setMsg] = useState(null)
   const [error, setError] = useState(null)
@@ -14,12 +14,27 @@ export default function Profile() {
     setMsg(null); setError(null)
     if (form.newPassword !== form.confirm) return setError('The new passwords do not match.')
     try {
-      await api('/auth/change-password', { method: 'POST', body: { currentPassword: form.currentPassword, newPassword: form.newPassword } })
+      const res = await api('/auth/change-password', { method: 'POST', body: { currentPassword: form.currentPassword, newPassword: form.newPassword } })
+      applySession(res)
       setMsg('Password changed.')
       setForm({ currentPassword: '', newPassword: '', confirm: '' })
     } catch (err) { setError(err.message) }
   }
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
+
+  if (required) {
+    return (
+      <form className="form" onSubmit={submit}>
+        <h2>Choose your own password</h2>
+        <p className="muted">Welcome, {user.fullName}. Your account was set up with a temporary password. Choose a new one to continue.</p>
+        <Alert>{error}</Alert>
+        <label>Temporary password<input type="password" value={form.currentPassword} onChange={set('currentPassword')} required /></label>
+        <label>New password (min 8)<input type="password" value={form.newPassword} onChange={set('newPassword')} minLength={8} required /></label>
+        <label>Confirm new password<input type="password" value={form.confirm} onChange={set('confirm')} required /></label>
+        <div className="form-actions"><button className="primary">Save and continue</button></div>
+      </form>
+    )
+  }
 
   return (
     <>

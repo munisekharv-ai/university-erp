@@ -23,7 +23,7 @@ call $ADMIN POST /master/schools "{\"code\":\"S$RUN\",\"name\":\"Drill\",\"campu
 call $ADMIN POST /master/departments "{\"code\":\"D$RUN\",\"name\":\"Drill\",\"school\":{\"id\":$S}}"; D=$(jq .id <<<"$BODY")
 call $ADMIN POST /master/courses "{\"code\":\"X$RUN\",\"title\":\"Drill course\",\"credits\":3,\"courseType\":\"THEORY\",\"department\":{\"id\":$D}}"; CO=$(jq .id <<<"$BODY")
 call $ADMIN POST /master/academic-years "{\"code\":\"Y$RUN\",\"startDate\":\"2026-07-01\",\"endDate\":\"2027-06-30\",\"current\":false}"; AY=$(jq .id <<<"$BODY")
-mk() { call $ADMIN POST /admin/users "{\"username\":\"$1\",\"password\":\"Drill@12345\",\"fullName\":\"$1\",\"userType\":\"$2\",\"uniqueId\":\"$1\",\"departmentId\":$D,\"roles\":[\"$3\"]}"; jq .id <<<"$BODY"; }
+mk() { call $ADMIN POST /admin/users "{\"username\":\"$1\",\"password\":\"Drill@12345\",\"fullName\":\"$1\",\"userType\":\"$2\",\"uniqueId\":\"$1\",\"departmentId\":$D,\"roles\":[\"$3\"],\"mustChangePassword\":false}"; jq .id <<<"$BODY"; }
 mk coe$RUN STAFF COE >/dev/null; mk ev$RUN FACULTY EVALUATOR >/dev/null
 ST=($(mk s1$RUN STUDENT STUDENT) $(mk s2$RUN STUDENT STUDENT) $(mk s3$RUN STUDENT STUDENT))
 COE=$(login coe$RUN Drill@12345); EV=$(login ev$RUN Drill@12345)

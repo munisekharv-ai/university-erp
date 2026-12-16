@@ -16,6 +16,17 @@ export default function App() {
   const { user, loading, logout, hasRole } = useAuth()
   if (loading) return <div className="center">Loading…</div>
   if (!user) return <Login />
+  // TKT-0001: an administrator-set password must be replaced before anything else.
+  if (user.mustChangePassword) {
+    return (
+      <div className="login-page">
+        <div className="card login-card" style={{ width: 460 }}>
+          <Profile required />
+          <button className="link" onClick={logout}>Sign out</button>
+        </div>
+      </div>
+    )
+  }
 
   const nav = [
     { to: '/', label: 'Dashboard', show: true },
