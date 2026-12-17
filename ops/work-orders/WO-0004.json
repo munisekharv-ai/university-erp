@@ -1,0 +1,23 @@
+{
+  "id": "WO-0004",
+  "title": "Release rehearsal and weekly reporting",
+  "agent": "C04",
+  "status": "OPEN",
+  "requestedBy": "Ramesh",
+  "branch": "wo/WO-0004-release-rehearsal-and-weekly-reporting",
+  "baseRef": "origin/main",
+  "baseCommit": "f384461feaca7a979ec15f3f5c936a0cfda7a19e",
+  "createdAt": "2026-12-17T03:42:56Z",
+  "acceptanceChecks": [
+    "Release to staging needs a recorded approval; production needs Ramesh",
+    "Rollback restores the previous version and data",
+    "Weekly report records CI compute, retries and human decisions"
+  ],
+  "history": [
+    {
+      "at": "2026-12-17T03:42:56Z",
+      "status": "OPEN",
+      "note": "created from origin/main @ f384461feaca"
+    }
+  ]
+}
