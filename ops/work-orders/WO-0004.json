@@ -2,7 +2,7 @@
   "id": "WO-0004",
   "title": "Release rehearsal and weekly reporting",
   "agent": "C04",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Ramesh",
   "branch": "wo/WO-0004-release-rehearsal-and-weekly-reporting",
   "baseRef": "origin/main",
@@ -18,6 +18,12 @@
       "at": "2026-12-17T03:42:56Z",
       "status": "OPEN",
       "note": "created from origin/main @ f384461feaca"
+    },
+    {
+      "at": "2026-12-17T03:52:00Z",
+      "status": "VERIFIED",
+      "note": "Rehearsal passed in staging (gates refused 3/3, 32/32 after deploy, rollback and roll forward); CI run 49970502277 green",
+      "headCommit": "213eed30058854da07a045f2fba5813fe7d1148b"
     }
   ]
 }
