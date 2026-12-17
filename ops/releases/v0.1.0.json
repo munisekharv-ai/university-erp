@@ -1,0 +1,60 @@
+{
+  "version": "v0.1.0",
+  "commit": "398decaf24f6a2859fcece5dde1cbd6e136e1811",
+  "previousVersion": "",
+  "changes": [
+    "Merge pull request #4 from munisekharv-ai/feature/weeks-2-4-operating-model",
+    "Merge pull request #3 from munisekharv-ai/feature/weeks-8-9-staging-recovery",
+    "Merge pull request #1 from munisekharv-ai/feature/m08-m09-exams-results-pilot"
+  ],
+  "migrations": [
+    "V1__foundation.sql",
+    "V2__seed_roles_and_workflows.sql",
+    "V3__exams_and_results.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "rehearsal baseline",
+      "at": "2026-12-17T03:44:07Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-17T03:44:23Z",
+      "replaced": "",
+      "backup": "staging-before-v0.1.0-20261217T034407.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-17T03:44:07Z",
+      "event": "PREPARED",
+      "note": "commit 398decaf24f6"
+    },
+    {
+      "at": "2026-12-17T03:44:07Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (rehearsal baseline)"
+    },
+    {
+      "at": "2026-12-17T03:44:07Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.1.0-20261217T034407.dump (4.0K)"
+    },
+    {
+      "at": "2026-12-17T03:44:16Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced nothing"
+    },
+    {
+      "at": "2026-12-17T03:44:23Z",
+      "event": "VERIFIED",
+      "note": "32 passed, 0 failed"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "version": "v0.2.0",
+  "commit": "f384461feaca7a979ec15f3f5c936a0cfda7a19e",
+  "previousVersion": "v0.1.0",
+  "changes": [
+    "Merge pull request #7 from munisekharv-ai/wo/WO-0002-onboard-mock-university-and-run-support-",
+    "Merge pull request #6 from munisekharv-ai/wo/WO-0003-force-password-change-after-onboarding-o"
+  ],
+  "migrations": [
+    "V4__force_password_change.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "rehearsal step 2",
+      "at": "2026-12-17T03:45:24Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-17T03:45:46Z",
+      "replaced": "v0.1.0",
+      "backup": "staging-before-v0.2.0-20261217T034530.dump",
+      "status": "ROLLED_BACK"
+    },
+    {
+      "target": "staging",
+      "at": "2026-12-17T03:46:26Z",
+      "replaced": "v0.1.0",
+      "backup": "staging-before-v0.2.0-20261217T034609.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-17T03:45:24Z",
+      "event": "PREPARED",
+      "note": "commit f384461feaca"
+    },
+    {
+      "at": "2026-12-17T03:45:24Z",
+      "event": "DEPLOY_REFUSED",
+      "note": "no approval for staging"
+    },
+    {
+      "at": "2026-12-17T03:45:24Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (rehearsal step 2)"
+    },
+    {
+      "at": "2026-12-17T03:45:30Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.2.0-20261217T034530.dump (100K)"
+    },
+    {
+      "at": "2026-12-17T03:45:39Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.1.0"
+    },
+    {
+      "at": "2026-12-17T03:45:46Z",
+      "event": "VERIFIED",
+      "note": "32 passed, 0 failed"
+    },
+    {
+      "at": "2026-12-17T03:46:01Z",
+      "event": "ROLLED_BACK_ON_STAGING",
+      "note": "to v0.1.0, data restored from staging-before-v0.2.0-20261217T034530.dump (pg_restore rc 0): rehearsal: practise restoring v0.1.0"
+    },
+    {
+      "at": "2026-12-17T03:46:09Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.2.0-20261217T034609.dump (104K)"
+    },
+    {
+      "at": "2026-12-17T03:46:18Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.1.0"
+    },
+    {
+      "at": "2026-12-17T03:46:26Z",
+      "event": "VERIFIED",
+      "note": "32 passed, 0 failed"
+    }
+  ]
+}

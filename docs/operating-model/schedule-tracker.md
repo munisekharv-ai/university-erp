@@ -15,7 +15,7 @@ Kickoff: **Fri 11 Dec 2026** (confirmed by Ramesh). Human approver for policy ex
 | 8 | 29 Jan – 4 Feb | Staging integration (T05, W04) | Quality and Release | **Built early** 14 Dec: staging stack (`docker-compose.staging.yml`), results health and metrics, JSON logs; `scripts/staging-verify.sh` passed on a staging-configured backend (32/32 + trace). Docker run of the stack still to do on a machine with Docker |
 | 9 | 5 Feb – 11 Feb | Failure recovery | Coordinator + Quality and Release | **Mostly done** 14 Dec: `scripts/drill-restart.sh` kills the backend mid-release; it resumes within policy, no duplicate results or releases (10/10). Lost hand-offs are recovered. Still to do: the CI-failure drill, which needs CI running on a pull request |
 | 10 | 12 Feb – 18 Feb | Onboarding and support (W06, W07) | Customer Operations | **Done early** 16 Dec: Demo University onboarded into staging from a spec (WO-0002); ticket TKT-0001 raised, fixed in WO-0003, verified in staging, closed. See `week10-onboarding-support.md` |
-| 11 | 19 Feb – 25 Feb | Release rehearsal and reporting (W05, W08) | Quality and Release + Business Operations | Not started |
+| 11 | 19 Feb – 25 Feb | Release rehearsal and reporting (W05, W08) | Quality and Release + Business Operations | **Done early** 17 Dec (WO-0004): `scripts/release.sh` with approval gates, backup, verify and automatic rollback; staging rehearsal v0.1.0 → v0.2.0 → rollback → roll forward passed. `scripts/weekly-report.sh` produces the weekly metrics. See `week11-release-rehearsal.md` |
 | 12 | 26 Feb – 4 Mar | End-to-end demonstration | Coordinator | Not started |
 
 ## Phase 2: Onboard remaining module agents
@@ -31,7 +31,7 @@ Kickoff: **Fri 11 Dec 2026** (confirmed by Ramesh). Human approver for policy ex
 
 | Week | Work orders done without manual routing | Failed runs auto-recovered | Human decisions | Compute cost per verified change |
 |---|---:|---:|---:|---:|
-| 1 | n/a (no work-order registry yet) | 1 (injected, AT7) | 3 (approver, kickoff, repository) | n/a |
+| 1 | 2 of 2 verified (WO-0002, WO-0003) | 1 CI failure fixed on its branch (WO-0001); all injected app failures auto-recovered | 7 | 3.8 runner minutes (15.1 min / 4 PRs merged) |
 
 ## Daily log
 
@@ -43,3 +43,4 @@ Kickoff: **Fri 11 Dec 2026** (confirmed by Ramesh). Human approver for policy ex
 - **Mon 14 Dec 2026 (W1 D4, Weeks 2–4):** Added the operating-model tooling on branch `feature/weeks-2-4-operating-model` (stacked on the pilot branch): agent and workflow registries (`ops/agents.yml`, `ops/operating-model.yml`), work orders with isolated worktrees (`scripts/wo.sh`), CI with evidence per work order (`.github/workflows/ci.yml`, `scripts/ci-evidence.sh`), and knowledge retrieval over K01–K03 (`ops/knowledge/`). Still open: Week 8 staging, Week 9 CI-failure and coordinator-restart drills, Weeks 10–12.
 - **Mon 14 Dec 2026 (Weeks 8–9):** Branch `feature/weeks-8-9-staging-recovery` (stacked on Weeks 2–4): staging compose override, `results` health indicator and metrics, admin-only actuator, duplicate-release guard (new acceptance check, now 32), restart drill, and recovery of releases whose hand-off was lost in a crash. CI now also runs the restart drill. Pull requests wait on Ramesh's go-ahead.
 - **Wed 16 Dec 2026 (W1 D6):** Week 10 done on work orders WO-0002 (onboarding + ticket record) and WO-0003 (fix). TKT-0001: new users could keep the shared onboarding password; now they must change it first. Verified in staging (11/11 ticket checks, 32/32 acceptance, 10/10 drill) and CI run 49712881013 green. Both work orders wait on Ramesh for landing on main.
+- **Thu 17 Dec 2026 (W1 D7):** Week 11 done early on WO-0004: release tool with gates (staging approval, production only by Ramesh with a reference), backup, verification and automatic rollback. Rehearsal in staging passed: v0.1.0 baseline, release v0.2.0, roll back (data and schema restored), roll forward. First weekly report written (`docs/reports/week-01.md`). WO-0004 waits on Ramesh for landing on main.

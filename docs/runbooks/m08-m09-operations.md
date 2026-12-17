@@ -22,3 +22,9 @@ Observe: `/actuator/health` shows a `results` component with release counts; any
 
 ## Restart drill (Week 9)
 `API=http://localhost:8081/api bash scripts/drill-restart.sh` kills the backend while a release is half processed, then checks that it resumes from the inbox within the retry policy, with no duplicate results and no duplicate release. If the backend dies before handing a release to Results at all, the retry timer finds the release in `award_release` and processes it.
+
+## Releases (Week 11)
+- Release with `scripts/release.sh prepare`, `approve`, `deploy`. Production needs Ramesh's approval with a reference to where it was given.
+- If verification fails after a deploy, the tool rolls back on its own. To roll back by hand: `scripts/release.sh rollback <v> <target> "<reason>"`.
+- A rollback restores the database backup taken just before the deploy. Data written after the deploy is lost; export it first if it matters.
+- Backups are in `backups/<target>-before-<v>-<time>.dump` and are not committed.
