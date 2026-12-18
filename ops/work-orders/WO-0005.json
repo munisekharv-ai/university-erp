@@ -1,0 +1,24 @@
+{
+  "id": "WO-0005",
+  "title": "Result summary per exam for the COE",
+  "agent": "M09",
+  "status": "OPEN",
+  "requestedBy": "Ramesh",
+  "branch": "wo/WO-0005-result-summary-per-exam-for-the-coe",
+  "baseRef": "origin/wo/WO-0004-release-rehearsal-and-weekly-reporting",
+  "baseCommit": "7e1580ce0a39559cb219746644e3c92207617405",
+  "createdAt": "2026-12-18T03:43:12Z",
+  "acceptanceChecks": [
+    "REQ-0001: COE sees students, passes, pass rate and grade distribution for an exam",
+    "Only current results count; superseded versions are excluded",
+    "Students cannot see the summary",
+    "Delivered to staging through the release tool and verified"
+  ],
+  "history": [
+    {
+      "at": "2026-12-18T03:43:12Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0004-release-rehearsal-and-weekly-reporting @ 7e1580ce0a39"
+    }
+  ]
+}
