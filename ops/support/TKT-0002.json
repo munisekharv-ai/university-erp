@@ -1,0 +1,24 @@
+{
+  "id": "TKT-0002",
+  "institution": "demo-university",
+  "severity": "MEDIUM",
+  "summary": "API errors for bad requests give no reason",
+  "details": "Demo University's integration team called GET /api/results without examId, GET /api/results/abc/trace and POST /api/exams with malformed JSON. Each returned 400 with only 'Bad Request' and no detail, so neither the script nor the Results screen can say what was wrong. Reproduced in staging on v0.2.0 at 03:44 UTC 18 Dec.",
+  "status": "IN_PROGRESS",
+  "workOrders": [
+    "WO-0006"
+  ],
+  "raisedAt": "2026-12-18T03:44:30Z",
+  "history": [
+    {
+      "at": "2026-12-18T03:44:30Z",
+      "status": "OPEN",
+      "note": "raised"
+    },
+    {
+      "at": "2026-12-18T03:44:30Z",
+      "status": "IN_PROGRESS",
+      "note": "Routed to WO-0006 (C02 R&D, shared API error contract)"
+    }
+  ]
+}

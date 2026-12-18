@@ -58,6 +58,11 @@ jobs:
       - name: Acceptance tests (AT1-AT8)
         run: bash scripts/pilot-acceptance.sh 2>&1 | tee acceptance.log; exit ${PIPESTATUS[0]}
 
+      - name: Support ticket checks (TKT-0002)
+        env:
+          API: http://localhost:8080/api
+        run: bash scripts/tkt-0002-checks.sh 2>&1 | tee tkt-0002.log; exit ${PIPESTATUS[0]}
+
       - name: Restart recovery drill (Week 9)
         env:
           API: http://localhost:8080/api
