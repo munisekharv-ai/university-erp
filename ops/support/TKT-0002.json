@@ -4,7 +4,7 @@
   "severity": "MEDIUM",
   "summary": "API errors for bad requests give no reason",
   "details": "Demo University's integration team called GET /api/results without examId, GET /api/results/abc/trace and POST /api/exams with malformed JSON. Each returned 400 with only 'Bad Request' and no detail, so neither the script nor the Results screen can say what was wrong. Reproduced in staging on v0.2.0 at 03:44 UTC 18 Dec.",
-  "status": "IN_PROGRESS",
+  "status": "CLOSED",
   "workOrders": [
     "WO-0006"
   ],
@@ -19,6 +19,26 @@
       "at": "2026-12-18T03:44:30Z",
       "status": "IN_PROGRESS",
       "note": "Routed to WO-0006 (C02 R&D, shared API error contract)"
+    },
+    {
+      "at": "2026-12-18T03:47:53Z",
+      "status": "IN_PROGRESS",
+      "note": "Fix built on WO-0006 (commit b6c29d6); CI run 50219644331 green incl. TKT-0002 checks"
+    },
+    {
+      "at": "2026-12-18T03:48:10Z",
+      "status": "FIX_IN_STAGING",
+      "note": "v0.3.1 deployed to staging, 37/37 acceptance"
+    },
+    {
+      "at": "2026-12-18T03:48:16Z",
+      "status": "VERIFIED",
+      "note": "3/3 TKT-0002 checks pass on staging v0.3.1"
+    },
+    {
+      "at": "2026-12-18T03:48:16Z",
+      "status": "CLOSED",
+      "note": "Resolved by WO-0006, release v0.3.1 on staging"
     }
   ]
 }

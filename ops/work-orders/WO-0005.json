@@ -2,7 +2,7 @@
   "id": "WO-0005",
   "title": "Result summary per exam for the COE",
   "agent": "M09",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Ramesh",
   "branch": "wo/WO-0005-result-summary-per-exam-for-the-coe",
   "baseRef": "origin/wo/WO-0004-release-rehearsal-and-weekly-reporting",
@@ -19,6 +19,12 @@
       "at": "2026-12-18T03:43:12Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0004-release-rehearsal-and-weekly-reporting @ 7e1580ce0a39"
+    },
+    {
+      "at": "2026-12-18T03:49:00Z",
+      "status": "VERIFIED",
+      "note": "REQ-0001 delivered: CI run 50219360558 green; release v0.3.0 deployed to staging, 37/37; summary served from staging",
+      "headCommit": "e45647c5b50f7eea847b2e7a447f888e7c29b97b"
     }
   ]
 }

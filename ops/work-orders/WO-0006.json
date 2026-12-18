@@ -2,7 +2,7 @@
   "id": "WO-0006",
   "title": "Explain bad requests in API errors",
   "agent": "C02",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "C05 Customer Operations (TKT-0002)",
   "branch": "wo/WO-0006-explain-bad-requests-in-api-errors",
   "baseRef": "origin/wo/WO-0005-result-summary-per-exam-for-the-coe",
@@ -18,6 +18,12 @@
       "at": "2026-12-18T03:44:30Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0005-result-summary-per-exam-for-the-coe @ e45647c5b50f"
+    },
+    {
+      "at": "2026-12-18T03:49:00Z",
+      "status": "VERIFIED",
+      "note": "TKT-0002 fixed: CI run 50219644331 green; release v0.3.1 on staging, 37/37 and 3/3 ticket checks; ticket closed",
+      "headCommit": "036e52dc5559c12b0e27e81466116373b292dc71"
     }
   ]
 }

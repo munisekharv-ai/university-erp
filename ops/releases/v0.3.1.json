@@ -1,0 +1,56 @@
+{
+  "version": "v0.3.1",
+  "commit": "036e52dc5559c12b0e27e81466116373b292dc71",
+  "previousVersion": "v0.3.0",
+  "changes": [
+    "036e52d [WO-0006] Release v0.3.0 record; release.sh lists commits when a range has no merges",
+    "b6c29d6 [WO-0006] TKT-0002: explain bad requests in API errors",
+    "6eff8d4 [WO-0006] Open work order: Explain bad requests in API errors"
+  ],
+  "migrations": [],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0006 CI run 50219644331 green",
+      "at": "2026-12-18T03:47:53Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-18T03:48:10Z",
+      "replaced": "v0.3.0",
+      "backup": "staging-before-v0.3.1-20261218T034753.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-18T03:47:53Z",
+      "event": "PREPARED",
+      "note": "commit 036e52dc5559"
+    },
+    {
+      "at": "2026-12-18T03:47:53Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0006 CI run 50219644331 green)"
+    },
+    {
+      "at": "2026-12-18T03:47:54Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.3.1-20261218T034753.dump (108K)"
+    },
+    {
+      "at": "2026-12-18T03:48:03Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.3.0"
+    },
+    {
+      "at": "2026-12-18T03:48:10Z",
+      "event": "VERIFIED",
+      "note": "37 passed, 0 failed"
+    }
+  ]
+}
