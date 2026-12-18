@@ -1,0 +1,58 @@
+{
+  "version": "v0.3.0",
+  "commit": "e45647c5b50f7eea847b2e7a447f888e7c29b97b",
+  "previousVersion": "v0.2.0",
+  "changes": [
+    "e45647c [WO-0005] REQ-0001: result summary per exam for the COE",
+    "9f62e46 [WO-0005] Open work order: Result summary per exam for the COE",
+    "7e1580c [WO-0004] Mark verified: CI run 49970502277 green",
+    "213eed3 [WO-0004] Release tool with approval gates and rollback; weekly reporting (Week 11)",
+    "d9e8117 [WO-0004] Open work order: Release rehearsal and weekly reporting"
+  ],
+  "migrations": [],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0005 CI run 50219360558 green",
+      "at": "2026-12-18T03:45:41Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-18T03:45:58Z",
+      "replaced": "v0.2.0",
+      "backup": "staging-before-v0.3.0-20261218T034541.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-18T03:45:41Z",
+      "event": "PREPARED",
+      "note": "commit e45647c5b50f"
+    },
+    {
+      "at": "2026-12-18T03:45:41Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0005 CI run 50219360558 green)"
+    },
+    {
+      "at": "2026-12-18T03:45:41Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.3.0-20261218T034541.dump (104K)"
+    },
+    {
+      "at": "2026-12-18T03:45:51Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.2.0"
+    },
+    {
+      "at": "2026-12-18T03:45:58Z",
+      "event": "VERIFIED",
+      "note": "37 passed, 0 failed"
+    }
+  ]
+}

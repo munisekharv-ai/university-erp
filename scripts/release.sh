@@ -43,13 +43,15 @@ cmd_prepare() {
   local full; full=$(git -C "$ROOT" rev-parse "$commit") || die "unknown commit $commit"
   local pc=""; [[ -n $prev && -f $(rec "$prev") ]] && pc=$(jq -r .commit "$(rec "$prev")")
   local range=${pc:+$pc..}$full
+  # Merged PRs if any; otherwise (an unmerged work-order branch) its commits.
   local changes; changes=$(git -C "$ROOT" log --merges --format='%s' "$range" 2>/dev/null | jq -R . | jq -s .)
+  [[ $(jq length <<<"$changes") -gt 0 ]] || changes=$(git -C "$ROOT" log --no-merges --format='%h %s' "$range" 2>/dev/null | jq -R . | jq -s .)
   local migrations; migrations=$( { [[ -n $pc ]] && git -C "$ROOT" diff --name-only "$pc" "$full" -- backend/src/main/resources/db/migration || git -C "$ROOT" ls-tree --name-only "$full" backend/src/main/resources/db/migration/; } | xargs -rn1 basename | jq -R . | jq -s .)
   local ci; ci=$(gh api "repos/{owner}/{repo}/commits/$full/check-runs" --jq '[.check_runs[]|select(.name=="build-and-verify")|.conclusion]|first // "none"' 2>/dev/null || echo unknown)
   jq -n --arg v "$v" --arg c "$full" --arg p "$prev" --argjson ch "$changes" --argjson m "$migrations" --arg ci "$ci" --arg at "$(now)" \
     '{version:$v, commit:$c, previousVersion:$p, changes:$ch, migrations:$m, ciOnCommit:$ci, approvals:[], deployments:[],
       history:[{at:$at, event:"PREPARED", note:("commit "+$c[0:12])}]}' > "$(rec "$v")"
-  echo "[$v] PREPARED: commit ${full:0:12}, ${#changes} bytes of changes, migrations $(jq -c . <<<"$migrations"), CI $ci"
+  echo "[$v] PREPARED: commit ${full:0:12}, $(jq length <<<"$changes") changes, migrations $(jq -c . <<<"$migrations"), CI $ci"
   [[ $ci == success ]] || echo "  warning: CI on this commit is '$ci'" >&2
 }
 
