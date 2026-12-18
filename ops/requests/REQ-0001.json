@@ -1,0 +1,15 @@
+{
+  "id": "REQ-0001",
+  "receivedAt": "2026-12-18T03:50:00Z",
+  "from": "Controller of Examinations, Demo University (synthetic)",
+  "channel": "W01 Intake",
+  "text": "When results come out I need, for each exam, how many students sat it, how many passed, the pass rate and how the grades are spread. Revaluations must not be counted twice.",
+  "classification": "Feature, M09 Results and Academic Records",
+  "routing": {
+    "agent": "M09",
+    "how": "T06 retrieval over K01 for 'pass rate grade distribution results exam' returned the student_result table owned by package result (M09 in ops/agents.yml). No person routed it.",
+    "manual": false
+  },
+  "design": "W02: GET /api/results/summary?examId= for staff roles; counts CURRENT results only; summary strip on the Results screen.",
+  "workOrder": "WO-0005"
+}

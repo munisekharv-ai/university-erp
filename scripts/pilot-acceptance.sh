@@ -135,6 +135,14 @@ check "AT6 other students unchanged" "$(jq "[.[]|select(.studentId!=$S1)]|length
 call $COE GET /results/$R1/trace
 check "AT6 version 1 stays readable" "$(jq -r '.status+" "+.grade' <<<"$BODY")" "SUPERSEDED A+"
 
+echo "== REQ-0001 result summary"
+call $COE GET "/results/summary?examId=$EXAM"
+check "summary counts current results only (3 students)" "$(jq -r '.students' <<<"$BODY")" "3"
+check "summary passed + failed = students" "$(jq -r '.passed + .failed' <<<"$BODY")" "3"
+check "summary grade counts add up to students" "$(jq -r '[.grades[].count]|add' <<<"$BODY")" "3"
+check "summary has revalued grade O for student 1" "$(jq -r '[.grades[]|select(.grade=="O")]|length' <<<"$BODY")" "1"
+call $STU1 GET "/results/summary?examId=$EXAM"; check "student cannot open the summary" "$CODE" "403"
+
 echo "== AT8 audit trail"
 for t in EXAM ANSWER_SCRIPT STUDENT_RESULT; do
   call $ADMIN GET "/audit?entityType=$t&size=200"

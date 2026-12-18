@@ -27,6 +27,12 @@ public class ResultController {
         return service.results(examId, includeSuperseded);
     }
 
+    @GetMapping("/summary")
+    @PreAuthorize(STAFF)
+    public Map<String, Object> summary(@RequestParam Long examId) {
+        return service.summary(examId);
+    }
+
     @GetMapping("/{id}/trace")
     public Map<String, Object> trace(@PathVariable Long id) {
         requireStaffOrSelf(service.studentIdOf(id));

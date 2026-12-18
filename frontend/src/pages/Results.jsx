@@ -24,6 +24,7 @@ function ResultsByExam() {
   const [examId, setExamId] = useState('')
   const [all, setAll] = useState(false)
   const results = useApi(examId ? `/results?examId=${examId}&includeSuperseded=${all}` : null)
+  const summary = useApi(examId ? `/results/summary?examId=${examId}` : null)
   const [trace, setTrace] = useState(null)
   return (
     <>
@@ -35,6 +36,7 @@ function ResultsByExam() {
         <label className="inline"><input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} /> Show superseded versions</label>
       </div>
       <Alert>{results.error}</Alert>
+      {examId && summary.data && <ExamSummary s={summary.data} />}
       {examId && (
         <table>
           <thead><tr><th>Student</th><th>Version</th><th>Marks</th><th>%</th><th>Grade</th><th>GP</th><th>Release</th><th>Status</th><th /></tr></thead>
@@ -52,6 +54,19 @@ function ResultsByExam() {
       )}
       {trace && <TraceModal resultId={trace} onClose={() => setTrace(null)} />}
     </>
+  )
+}
+
+function ExamSummary({ s }) {
+  return (
+    <div className="toolbar" aria-label="Exam summary">
+      <span><strong>{s.students}</strong> students</span>
+      <span><strong>{s.passed}</strong> passed</span>
+      <span><strong>{s.failed}</strong> failed</span>
+      <span>Pass rate <strong>{s.passRate}%</strong></span>
+      <span>Average <strong>{s.averagePercentage}%</strong></span>
+      <span>{s.grades.map((g) => `${g.grade}: ${g.count}`).join(' · ') || 'No grades yet'}</span>
+    </div>
   )
 }
 

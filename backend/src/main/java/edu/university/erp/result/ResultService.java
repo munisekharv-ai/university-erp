@@ -118,6 +118,31 @@ public class ResultService {
                 .params(examId, includeSuperseded).query().listOfRows();
     }
 
+    /** REQ-0001: per-exam summary for the COE. Counts CURRENT results only, so revaluations are not double-counted. */
+    public Map<String, Object> summary(Long examId) {
+        Map<String, Object> exam = db.sql("SELECT id AS \"examId\", code AS \"examCode\" FROM exam WHERE id = ?")
+                .param(examId).query().listOfRows().stream().findFirst()
+                .orElseThrow(() -> new NotFoundException("Exam", examId));
+        Map<String, Object> totals = db.sql("""
+                SELECT count(*) AS students,
+                       count(*) FILTER (WHERE grade <> 'F') AS passed,
+                       count(*) FILTER (WHERE grade = 'F') AS failed,
+                       coalesce(round(avg(percentage), 2), 0) AS "averagePercentage"
+                FROM student_result WHERE exam_id = ? AND status = 'CURRENT'""").param(examId).query().singleRow();
+        List<Map<String, Object>> grades = db.sql("""
+                SELECT grade, count(*) AS count FROM student_result
+                WHERE exam_id = ? AND status = 'CURRENT' GROUP BY grade ORDER BY max(grade_point) DESC, grade""")
+                .param(examId).query().listOfRows();
+        long students = ((Number) totals.get("students")).longValue();
+        long passed = ((Number) totals.get("passed")).longValue();
+        Map<String, Object> out = new LinkedHashMap<>(exam);
+        out.putAll(totals);
+        out.put("passRate", students == 0 ? BigDecimal.ZERO
+                : BigDecimal.valueOf(passed * 100).divide(BigDecimal.valueOf(students), 2, RoundingMode.HALF_UP));
+        out.put("grades", grades);
+        return out;
+    }
+
     /** Current results for a student plus SGPA per academic year (credit-weighted grade points). */
     public Map<String, Object> studentRecord(Long studentId) {
         Map<String, Object> student = db.sql("""
