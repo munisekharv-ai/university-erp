@@ -2,7 +2,7 @@
   "id": "WO-0007",
   "title": "Wave 1: admit, student record, curriculum, course roster",
   "agent": "C01",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule (Phase 2, weeks 13-14)",
   "branch": "wo/WO-0007-wave-1-admit-student-record-curriculum-c",
   "baseRef": "origin/wo/WO-0006-explain-bad-requests-in-api-errors",
@@ -20,6 +20,12 @@
       "at": "2026-12-19T03:43:22Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0006-explain-bad-requests-in-api-errors @ 0e05fba6b3bb"
+    },
+    {
+      "at": "2026-12-19T03:52:00Z",
+      "status": "VERIFIED",
+      "note": "Wave 1 integration 33/33 locally, in CI run 50439723609 and on staging v0.4.0; pilot acceptance 37/37 on staging",
+      "headCommit": "dcc67e97f83f4f1ab403acbce1e919539a00ad4c"
     }
   ]
 }

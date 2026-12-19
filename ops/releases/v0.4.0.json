@@ -1,0 +1,63 @@
+{
+  "version": "v0.4.0",
+  "commit": "dcc67e97f83f4f1ab403acbce1e919539a00ad4c",
+  "previousVersion": "v0.3.1",
+  "changes": [
+    "dcc67e9 [WO-0007] Wave 1 integration checks in CI; contracts; M01-M04 marked built",
+    "45e465c [WO-0007][M04] Course offerings, cohort registration from curriculum, frozen rosters",
+    "849f7d8 [WO-0007][M01] Applications, admit and reject; admit creates account and student record",
+    "9d56af8 [WO-0007][M02] Student records pinned to program, regulation and semester",
+    "86a3467 [WO-0007][M03] Curriculum per regulation and the regulation in force",
+    "ed5af02 [WO-0007] Wave 1 schema: admissions, student records, curriculum, registration (V5)",
+    "14fec3d [WO-0007] Open work order: Wave 1: admit, student record, curriculum, course roster",
+    "0e05fba [WO-0006] Week 12 demonstration record; WO-0005 and WO-0006 verified; TKT-0002 closed"
+  ],
+  "migrations": [
+    "V5__wave1_admissions_sis_curriculum_registration.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0007 CI run 50439723609 green",
+      "at": "2026-12-19T03:50:45Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-19T03:51:05Z",
+      "replaced": "v0.3.1",
+      "backup": "staging-before-v0.4.0-20261219T035045.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-19T03:50:45Z",
+      "event": "PREPARED",
+      "note": "commit dcc67e97f83f"
+    },
+    {
+      "at": "2026-12-19T03:50:45Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0007 CI run 50439723609 green)"
+    },
+    {
+      "at": "2026-12-19T03:50:46Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.4.0-20261219T035045.dump (108K)"
+    },
+    {
+      "at": "2026-12-19T03:50:57Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.3.1"
+    },
+    {
+      "at": "2026-12-19T03:51:05Z",
+      "event": "VERIFIED",
+      "note": "33 passed, 0 failed"
+    }
+  ]
+}
