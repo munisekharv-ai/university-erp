@@ -8,10 +8,10 @@ operations:
   - { id: C05, name: Customer Operations,  owns: [onboarding, support, K03],                            workflows: [W06, W07] }
   - { id: C06, name: Business Operations,  owns: [reporting, cost and metrics],                         workflows: [W08] }
 modules:
-  - { id: M01, name: Admissions and Enrollment,             package: admissions,  wave: 13-14 }
-  - { id: M02, name: Student Information System,            package: sis,         wave: 13-14 }
-  - { id: M03, name: Curriculum and Academic Planning,      package: curriculum,  wave: 13-14 }
-  - { id: M04, name: Course Registration,                   package: registration, wave: 13-14 }
+  - { id: M01, name: Admissions and Enrollment,             package: admissions,  wave: 13-14, status: built }
+  - { id: M02, name: Student Information System,            package: sis,         wave: 13-14, status: built }
+  - { id: M03, name: Curriculum and Academic Planning,      package: curriculum,  wave: 13-14, status: built }
+  - { id: M04, name: Course Registration,                   package: registration, wave: 13-14, status: built }
   - { id: M05, name: Timetable and Resource Scheduling,     package: timetable,   wave: 15-16 }
   - { id: M06, name: Attendance and Mentoring,              package: attendance,  wave: 15-16 }
   - { id: M07, name: Learning Management Integration,       package: lms,         wave: 15-16 }
