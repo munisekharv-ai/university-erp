@@ -1,0 +1,25 @@
+{
+  "id": "WO-0007",
+  "title": "Wave 1: admit, student record, curriculum, course roster",
+  "agent": "C01",
+  "status": "OPEN",
+  "requestedBy": "Schedule (Phase 2, weeks 13-14)",
+  "branch": "wo/WO-0007-wave-1-admit-student-record-curriculum-c",
+  "baseRef": "origin/wo/WO-0006-explain-bad-requests-in-api-errors",
+  "baseCommit": "0e05fba6b3bbb366e7d0287f412bdc6a7f5dad93",
+  "createdAt": "2026-12-19T03:43:22Z",
+  "acceptanceChecks": [
+    "M01: an admitted application creates exactly one student record",
+    "M02: the student record carries program, regulation in force and semester",
+    "M03: the regulation in force on the admission year decides the curriculum",
+    "M04: core courses are registered from the curriculum and a published roster is frozen",
+    "Delivered to staging through the release tool and verified"
+  ],
+  "history": [
+    {
+      "at": "2026-12-19T03:43:22Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0006-explain-bad-requests-in-api-errors @ 0e05fba6b3bb"
+    }
+  ]
+}
