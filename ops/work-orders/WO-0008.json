@@ -2,7 +2,7 @@
   "id": "WO-0008",
   "title": "Wave 1 screens: admissions, students, curriculum, registration",
   "agent": "C01",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule (Phase 2, weeks 13-14)",
   "branch": "wo/WO-0008-wave-1-screens-admissions-students-curri",
   "baseRef": "origin/wo/WO-0007-wave-1-admit-student-record-curriculum-c",
@@ -19,6 +19,12 @@
       "at": "2026-12-20T03:42:33Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0007-wave-1-admit-student-record-curriculum-c @ fba12d97f1ef"
+    },
+    {
+      "at": "2026-12-20T03:58:00Z",
+      "status": "VERIFIED",
+      "note": "Screens checked in a browser against staging backend v0.4.0 (admit, record, curriculum, cohort registration, roster, student My record); CI run 50577191672 green",
+      "headCommit": "ddde533115ec7675d68a5ed03d9ce8c5557eee80"
     }
   ]
 }

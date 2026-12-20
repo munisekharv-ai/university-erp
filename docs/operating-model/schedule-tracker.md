@@ -22,7 +22,7 @@ Kickoff: **Fri 11 Dec 2026** (confirmed by Ramesh). Human approver for policy ex
 
 | Weeks | Dates | Module agents | Status |
 |---|---|---|---|
-| 13–14 | 5 Mar – 18 Mar | M01–M04 | **First integration done early** 19 Dec (WO-0007): admit → student record → curriculum in force → registration → published roster; 33/33 checks in CI and on staging v0.4.0. API only; screens still to do. See `docs/design/wave1-contracts.md` |
+| 13–14 | 5 Mar – 18 Mar | M01–M04 | **First integration done early** 19 Dec (WO-0007): admit → student record → curriculum in force → registration → published roster; 33/33 checks in CI and on staging v0.4.0. Screens added 20 Dec (WO-0008) and checked in a browser. See `docs/design/wave1-contracts.md` |
 | 15–16 | 19 Mar – 1 Apr | M05–M07, M10, M11 | Not started |
 | 17–18 | 2 Apr – 15 Apr | M12–M15, M20 | Not started |
 | 19–20 | 16 Apr – 29 Apr | M16–M19, M21 | Not started |
@@ -46,3 +46,4 @@ Kickoff: **Fri 11 Dec 2026** (confirmed by Ramesh). Human approver for policy ex
 - **Thu 17 Dec 2026 (W1 D7):** Week 11 done early on WO-0004: release tool with gates (staging approval, production only by Ramesh with a reference), backup, verification and automatic rollback. Rehearsal in staging passed: v0.1.0 baseline, release v0.2.0, roll back (data and schema restored), roll forward. First weekly report written (`docs/reports/week-01.md`). WO-0004 waits on Ramesh for landing on main.
 - **Fri 18 Dec 2026 (W2 D1):** Week 12 done early. REQ-0001 (result summary per exam) went from intake to staging on WO-0005 (CI 50219360558, release v0.3.0, 37/37). TKT-0002 (bare 400 errors) was raised, fixed on WO-0006 (CI 50219644331), released as v0.3.1, verified 3/3 and closed. Phase 1 is complete in staging; WO-0004 to WO-0006 wait on Ramesh to land on main. Phase 2 (M01–M04) is next.
 - **Sat 19 Dec 2026 (W2 D2):** Phase 2 wave 1 started early on WO-0007. M01–M04 built one module per commit: admissions (admit creates account and record in one transaction, no duplicates), student records, curriculum with the regulation in force, and course registration with capacity, frozen published rosters and late-admission handling. 33/33 integration checks pass in CI (run 50439723609) and on staging as release v0.4.0 (V5 migration), alongside 37/37 pilot checks. Next: screens for M01–M04.
+- **Sun 20 Dec 2026 (W2 D3):** WO-0008 added the wave 1 screens (Admissions, Students, Curriculum, Course registration, My record), checked in a browser against staging: admit with a one-time temporary password, student record and curriculum, cohort registration reporting a frozen roster, and a new student's first sign-in. CI run 50577191672 green. Wave 1 (M01–M04) is complete in staging; next is wave 2 (M05–M07, M10, M11).
