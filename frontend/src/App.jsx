@@ -11,6 +11,10 @@ import Examinations from './pages/Examinations'
 import Evaluation from './pages/Evaluation'
 import Results from './pages/Results'
 import MyResults from './pages/MyResults'
+import Admissions from './pages/Admissions'
+import Students, { MyRecord } from './pages/Students'
+import Curriculum from './pages/Curriculum'
+import Registration from './pages/Registration'
 
 export default function App() {
   const { user, loading, logout, hasRole } = useAuth()
@@ -32,6 +36,11 @@ export default function App() {
     { to: '/', label: 'Dashboard', show: true },
     { to: '/master', label: 'Master data', show: true },
     { to: '/approvals', label: 'Approvals', show: true },
+    { to: '/admissions', label: 'Admissions', show: hasRole('ADMIN', 'REGISTRAR', 'ADMISSIONS', 'DEAN', 'HOD', 'AUDITOR') },
+    { to: '/students', label: 'Students', show: hasRole('ADMIN', 'REGISTRAR', 'ADMISSIONS', 'HOD', 'DEAN', 'AUDITOR', 'COE') },
+    { to: '/curriculum', label: 'Curriculum', show: hasRole('ADMIN', 'REGISTRAR', 'HOD', 'DEAN') },
+    { to: '/registration', label: 'Course registration', show: hasRole('ADMIN', 'REGISTRAR', 'HOD', 'DEAN', 'FACULTY', 'AUDITOR', 'COE') },
+    { to: '/my-record', label: 'My record', show: hasRole('STUDENT') },
     { to: '/exams', label: 'Examinations', show: hasRole('ADMIN', 'COE', 'REGISTRAR', 'AUDITOR', 'HOD', 'DEAN') },
     { to: '/evaluation', label: 'My evaluation', show: hasRole('EVALUATOR') },
     { to: '/results', label: 'Results', show: hasRole('ADMIN', 'COE', 'REGISTRAR', 'AUDITOR', 'HOD', 'DEAN') },
@@ -61,6 +70,11 @@ export default function App() {
           <Route path="/approvals" element={<Approvals />} />
           <Route path="/users" element={hasRole('ADMIN') ? <Users /> : <Navigate to="/" />} />
           <Route path="/audit" element={hasRole('ADMIN', 'AUDITOR') ? <AuditLog /> : <Navigate to="/" />} />
+          <Route path="/admissions" element={<Admissions />} />
+          <Route path="/students" element={<Students />} />
+          <Route path="/curriculum" element={<Curriculum />} />
+          <Route path="/registration" element={<Registration />} />
+          <Route path="/my-record" element={<MyRecord />} />
           <Route path="/exams/:examId?" element={<Examinations />} />
           <Route path="/evaluation" element={<Evaluation />} />
           <Route path="/results" element={<Results />} />

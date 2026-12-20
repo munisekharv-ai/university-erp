@@ -25,6 +25,14 @@ Checks: `scripts/wave1-integration.sh` (33 checks, run in CI). Schema: `V5__wave
 | `GET /api/registration/offerings`, `GET …/offerings/{id}/roster` | also DEAN, FACULTY, AUDITOR, COE |
 
 ## Not yet
-- Screens for M01–M04 (API only so far).
+- ~~Screens for M01–M04~~ done in WO-0008.
 - Semester promotion, elective choice, add/drop after publishing.
 - Feeding published rosters into M08 exam registration.
+
+## Screens (WO-0008, 20 Dec)
+Admissions, Students, Curriculum, Course registration (staff) and My record
+(students). Checked in a browser against the staging backend v0.4.0: an
+application was submitted, admitted (temporary password shown once), seen in
+Students with its curriculum, registered through Register cohort (a frozen
+roster was reported, not changed), and the new student changed the password
+and opened My record. Screenshots: `docs/screenshots/wave1/`.
