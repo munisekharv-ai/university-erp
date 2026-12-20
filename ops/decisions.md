@@ -13,3 +13,4 @@ counts the rows whose date falls in the reporting week. Approver: Ramesh
 | 2026-12-15 | Ramesh | Keep WO-0001 (CI failure drill) on its branch, no PR | PR opening |
 | 2026-12-16 | Ramesh | Open PRs for WO-0002 and WO-0003 (PRs 6, 7) | PR opening |
 | 2026-12-16 | Ramesh | Go ahead: merge PRs 6 and 7 | Merge |
+| 2026-12-20 | Ramesh | Keep WO-0004 to WO-0008 on their branches; no PR into main for now | PR opening |
