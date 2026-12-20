@@ -1,0 +1,24 @@
+{
+  "id": "WO-0008",
+  "title": "Wave 1 screens: admissions, students, curriculum, registration",
+  "agent": "C01",
+  "status": "OPEN",
+  "requestedBy": "Schedule (Phase 2, weeks 13-14)",
+  "branch": "wo/WO-0008-wave-1-screens-admissions-students-curri",
+  "baseRef": "origin/wo/WO-0007-wave-1-admit-student-record-curriculum-c",
+  "baseCommit": "fba12d97f1efb84f46cfb4c6bf496d18ba026ea6",
+  "createdAt": "2026-12-20T03:42:33Z",
+  "acceptanceChecks": [
+    "Admissions officer can submit, admit and reject applications on screen; the temporary password is shown once",
+    "Registrar can build a curriculum, create offerings, register a cohort and publish a roster on screen",
+    "A student sees their own record, curriculum and registrations",
+    "Checked in a browser against staging"
+  ],
+  "history": [
+    {
+      "at": "2026-12-20T03:42:33Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0007-wave-1-admit-student-record-curriculum-c @ fba12d97f1ef"
+    }
+  ]
+}
