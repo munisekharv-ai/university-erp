@@ -68,6 +68,11 @@ jobs:
           API: http://localhost:8080/api
         run: bash scripts/wave1-integration.sh 2>&1 | tee wave1.log; exit ${PIPESTATUS[0]}
 
+      - name: Wave 2 integration (M05-M07)
+        env:
+          API: http://localhost:8080/api
+        run: bash scripts/wave2-integration.sh 2>&1 | tee wave2.log; exit ${PIPESTATUS[0]}
+
       - name: Restart recovery drill (Week 9)
         env:
           API: http://localhost:8080/api

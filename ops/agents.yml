@@ -12,9 +12,9 @@ modules:
   - { id: M02, name: Student Information System,            package: sis,         wave: 13-14, status: built }
   - { id: M03, name: Curriculum and Academic Planning,      package: curriculum,  wave: 13-14, status: built }
   - { id: M04, name: Course Registration,                   package: registration, wave: 13-14, status: built }
-  - { id: M05, name: Timetable and Resource Scheduling,     package: timetable,   wave: 15-16 }
-  - { id: M06, name: Attendance and Mentoring,              package: attendance,  wave: 15-16 }
-  - { id: M07, name: Learning Management Integration,       package: lms,         wave: 15-16 }
+  - { id: M05, name: Timetable and Resource Scheduling,     package: timetable,   wave: 15-16, status: built }
+  - { id: M06, name: Attendance and Mentoring,              package: attendance,  wave: 15-16, status: built }
+  - { id: M07, name: Learning Management Integration,       package: lms,         wave: 15-16, status: built }
   - { id: M08, name: Examinations and Digital Evaluation,   package: exam,        wave: pilot, status: built }
   - { id: M09, name: Results and Academic Records,          package: result,      wave: pilot, status: built }
   - { id: M10, name: Fees, Scholarships, and Finance,       package: finance,     wave: 15-16 }
