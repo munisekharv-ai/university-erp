@@ -1,0 +1,25 @@
+{
+  "id": "WO-0009",
+  "title": "Wave 2: timetable, attendance and LMS roster sync",
+  "agent": "C01",
+  "status": "OPEN",
+  "requestedBy": "Schedule (Phase 2, weeks 15-16)",
+  "branch": "wo/WO-0009-wave-2-timetable-attendance-and-lms-rost",
+  "baseRef": "origin/wo/WO-0008-wave-1-screens-admissions-students-curri",
+  "baseCommit": "f81eaf806c69310a28a13453d516462419a72c89",
+  "createdAt": "2026-12-21T03:42:43Z",
+  "acceptanceChecks": [
+    "M05: a class is scheduled for a published roster with a faculty member and a room, without clashes",
+    "M06: only the scheduled faculty records attendance, only for roster students, on the scheduled day",
+    "M06: students below 75% attendance are flagged to their mentor",
+    "M07: the LMS roster sync matches the course roster and timetable faculty, and is safe to re-run",
+    "Delivered to staging through the release tool and verified"
+  ],
+  "history": [
+    {
+      "at": "2026-12-21T03:42:43Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0008-wave-1-screens-admissions-students-curri @ f81eaf806c69"
+    }
+  ]
+}
