@@ -2,7 +2,7 @@
   "id": "WO-0009",
   "title": "Wave 2: timetable, attendance and LMS roster sync",
   "agent": "C01",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule (Phase 2, weeks 15-16)",
   "branch": "wo/WO-0009-wave-2-timetable-attendance-and-lms-rost",
   "baseRef": "origin/wo/WO-0008-wave-1-screens-admissions-students-curri",
@@ -20,6 +20,12 @@
       "at": "2026-12-21T03:42:43Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0008-wave-1-screens-admissions-students-curri @ f81eaf806c69"
+    },
+    {
+      "at": "2026-12-21T03:52:00Z",
+      "status": "VERIFIED",
+      "note": "Wave 2 part 1: 39/39 locally, in CI run 50723534751 and on staging v0.5.0; wave 1 33/33 and pilot 37/37 still pass",
+      "headCommit": "2c1339283158c8365d6b33e33c01965f31520e4d"
     }
   ]
 }

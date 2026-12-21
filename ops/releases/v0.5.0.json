@@ -1,0 +1,66 @@
+{
+  "version": "v0.5.0",
+  "commit": "2c1339283158c8365d6b33e33c01965f31520e4d",
+  "previousVersion": "v0.4.0",
+  "changes": [
+    "2c13392 [WO-0009] Wave 2 integration checks in CI; contracts; M05-M07 marked built",
+    "d73ecce [WO-0009][M07] LMS roster sync from roster and timetable, logged and re-run safe",
+    "856d3ba [WO-0009][M06] Attendance by the class's teacher for its roster; mentor flags below 75%",
+    "cbedba9 [WO-0009][M05] Rooms and clash-free class scheduling from published rosters",
+    "149dea8 [WO-0009] Wave 2 schema: rooms, timetable, attendance, mentoring, LMS (V6)",
+    "3af221a [WO-0009] Open work order: Wave 2: timetable, attendance and LMS roster sync",
+    "f81eaf8 Record decision: keep WO-0004 to WO-0008 on branches",
+    "6528ee1 [WO-0008] Verified; tracker",
+    "ddde533 [WO-0008] Wave 1 screens: Admissions, Students, Curriculum, Course registration, My record",
+    "8569823 [WO-0008] Open work order: Wave 1 screens: admissions, students, curriculum, registration",
+    "fba12d9 [WO-0007] Verified on staging v0.4.0; release record; tracker"
+  ],
+  "migrations": [
+    "V6__wave2_timetable_attendance_lms.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0009 CI run 50723534751 green",
+      "at": "2026-12-21T03:49:09Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-21T03:49:31Z",
+      "replaced": "v0.4.0",
+      "backup": "staging-before-v0.5.0-20261221T034909.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-21T03:49:09Z",
+      "event": "PREPARED",
+      "note": "commit 2c1339283158"
+    },
+    {
+      "at": "2026-12-21T03:49:09Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0009 CI run 50723534751 green)"
+    },
+    {
+      "at": "2026-12-21T03:49:09Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.5.0-20261221T034909.dump (136K)"
+    },
+    {
+      "at": "2026-12-21T03:49:20Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.4.0"
+    },
+    {
+      "at": "2026-12-21T03:49:31Z",
+      "event": "VERIFIED",
+      "note": "39 passed, 0 failed"
+    }
+  ]
+}
