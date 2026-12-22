@@ -1,0 +1,61 @@
+{
+  "version": "v0.6.0",
+  "commit": "49b3b4faccbeed72d21cb9617af936f1b6906d0d",
+  "previousVersion": "v0.5.0",
+  "changes": [
+    "49b3b4f [WO-0010] Separate fee and employee checks in CI; contracts; M10 and M11 marked built",
+    "70df752 [WO-0010][M11] Employee records; M05 refuses faculty who are on leave or exited",
+    "a6d7d18 [WO-0010][M10] Fee structure, invoices, concessions and append-only payments",
+    "04bf271 [WO-0010] Wave 2 part 2 schema: fees and employee records (V7)",
+    "6ca2239 [WO-0010] Open work order: Wave 2: fee records and employee records",
+    "b45dded [WO-0009] Verified on staging v0.5.0; release record; tracker"
+  ],
+  "migrations": [
+    "V7__wave2_finance_hr.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0010 CI run 50966006388 green",
+      "at": "2026-12-22T03:48:05Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-22T03:48:32Z",
+      "replaced": "v0.5.0",
+      "backup": "staging-before-v0.6.0-20261222T034805.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-22T03:48:05Z",
+      "event": "PREPARED",
+      "note": "commit 49b3b4faccbe"
+    },
+    {
+      "at": "2026-12-22T03:48:05Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0010 CI run 50966006388 green)"
+    },
+    {
+      "at": "2026-12-22T03:48:06Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.6.0-20261222T034805.dump (168K)"
+    },
+    {
+      "at": "2026-12-22T03:48:17Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.5.0"
+    },
+    {
+      "at": "2026-12-22T03:48:32Z",
+      "event": "VERIFIED",
+      "note": "20 passed, 0 failed"
+    }
+  ]
+}

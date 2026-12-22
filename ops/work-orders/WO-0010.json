@@ -2,7 +2,7 @@
   "id": "WO-0010",
   "title": "Wave 2: fee records and employee records",
   "agent": "C01",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule (Phase 2, weeks 15-16)",
   "branch": "wo/WO-0010-wave-2-fee-records-and-employee-records",
   "baseRef": "origin/wo/WO-0009-wave-2-timetable-attendance-and-lms-rost",
@@ -20,6 +20,12 @@
       "at": "2026-12-22T03:42:45Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0009-wave-2-timetable-attendance-and-lms-rost @ b45ddede4bc8"
+    },
+    {
+      "at": "2026-12-22T03:52:00Z",
+      "status": "VERIFIED",
+      "note": "Fees 21/21 and employees 20/20, verified separately, locally, in CI run 50966006388 and on staging v0.6.0; earlier suites still pass",
+      "headCommit": "49b3b4faccbeed72d21cb9617af936f1b6906d0d"
     }
   ]
 }
