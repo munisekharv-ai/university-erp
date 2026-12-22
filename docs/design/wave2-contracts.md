@@ -3,7 +3,7 @@
 Weeks 15–16. Work order WO-0009. First integration: use faculty and registration
 records to schedule a class, record attendance and sync the LMS roster.
 Checks: `scripts/wave2-integration.sh` (39 checks, run in CI). Schema: `V6__wave2_timetable_attendance_lms.sql`.
-M10 Finance and M11 HR ("verify fee and employee records separately") follow in part 2.
+M10 Finance and M11 HR are in part 2 below.
 
 | Agent | Package | Owns | Contract |
 |---|---|---|---|
@@ -28,3 +28,25 @@ M10 Finance and M11 HR ("verify fee and employee records separately") follow in 
 - Screens for M05–M07.
 - Attendance corrections after the class (with a reason and audit).
 - A real LMS connector; staging uses the simulated tables.
+
+# Part 2: M10 and M11 (WO-0010, 22 Dec)
+
+"Verify fee and employee records separately": `scripts/wave2-fees.sh` (21 checks) and
+`scripts/wave2-employees.sh` (20 checks), each its own CI step. Schema: `V7__wave2_finance_hr.sql`.
+
+| Agent | Package | Owns | Contract |
+|---|---|---|---|
+| M10 Fees, Scholarships and Finance | `finance` | `fee_structure_item`, `fee_invoice`, `fee_invoice_line`, `fee_concession`, `fee_payment` | One invoice per student, year and semester, copied from the fee structure when issued; later structure changes do not alter it. Re-running generation is safe. Invoices, lines, concessions and payments are append-only (database triggers). Balance = total − concessions − payments; nothing may exceed it; a payment reference is used once; each payment gets a receipt number. Status UNPAID, PARTIAL or PAID is derived, never stored. Students see only their own invoices. |
+| M11 HR, Payroll and Faculty Management | `hr` | `employee_record` | One record per FACULTY or STAFF account, unique employee number. Status ACTIVE, ON_LEAVE or EXITED; EXITED is final and lists the classes that need a new teacher. M05 refuses to schedule a faculty member whose record is not ACTIVE (faculty without a record are still allowed, so existing data keeps working). Employees see only their own record. New role HR. |
+
+| Method and path | Roles |
+|---|---|
+| `GET/POST /api/finance/structure` | read: ADMIN, FINANCE, REGISTRAR, AUDITOR; change: ADMIN, FINANCE |
+| `POST /api/finance/invoices/generate`, `POST /api/finance/invoices/{id}/payments`, `POST …/{id}/concessions` | ADMIN, FINANCE |
+| `GET /api/finance/invoices[?programId=&academicYearId=&status=]` | ADMIN, FINANCE, REGISTRAR, AUDITOR |
+| `GET /api/finance/invoices/{id}`, `GET /api/finance/invoices/me` | staff above; a student only their own |
+| `POST /api/hr/employees`, `POST …/{userId}/status`, `POST …/{userId}/exit` | ADMIN, HR |
+| `GET /api/hr/employees`, `GET /api/hr/employees/{userId}` | ADMIN, HR, HOD, DEAN, AUDITOR |
+| `GET /api/hr/employees/me` | the employee |
+
+Not yet: payroll, payment gateway, refunds (as new negative-entry rows), screens for M05–M07, M10, M11.
