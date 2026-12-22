@@ -56,6 +56,10 @@ public class TimetableService {
                 SELECT count(*) FROM app_user u JOIN app_user_role ur ON ur.user_id = u.id JOIN app_role r ON r.id = ur.role_id
                 WHERE u.id = ? AND u.active AND r.code = 'FACULTY'""").param(req.facultyId()).query(Long.class).single() == 0)
             throw new BusinessException("User " + req.facultyId() + " is not an active faculty member.");
+        // M11 contract: a faculty member with an employee record must be ACTIVE to be scheduled.
+        db.sql("SELECT status FROM employee_record WHERE user_id = ?").param(req.facultyId()).query(String.class).optional()
+                .filter(st -> !"ACTIVE".equals(st))
+                .ifPresent(st -> { throw new BusinessException("Faculty member " + req.facultyId() + " is " + st + " in HR records and cannot be scheduled."); });
         Map<String, Object> room = db.sql("SELECT code, capacity, active FROM room WHERE id = ?").param(req.roomId())
                 .query().listOfRows().stream().findFirst().orElseThrow(() -> new NotFoundException("Room", req.roomId()));
         if (!Boolean.TRUE.equals(room.get("active"))) throw new BusinessException("Room " + room.get("code") + " is inactive.");
