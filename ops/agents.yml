@@ -19,7 +19,7 @@ modules:
   - { id: M09, name: Results and Academic Records,          package: result,      wave: pilot, status: built }
   - { id: M10, name: Fees, Scholarships, and Finance,       package: finance,     wave: 15-16, status: built }
   - { id: M11, name: HR, Payroll, and Faculty Management,   package: hr,          wave: 15-16, status: built }
-  - { id: M12, name: Procurement, Inventory, and Assets,    package: procurement, wave: 17-18 }
+  - { id: M12, name: Procurement, Inventory, and Assets,    package: procurement, wave: 17-18, status: built }
   - { id: M13, name: Library Management,                    package: library,     wave: 17-18 }
   - { id: M14, name: Campus Services,                       package: campus,      wave: 17-18 }
   - { id: M15, name: Student Support and Grievances,        package: support,     wave: 17-18 }
