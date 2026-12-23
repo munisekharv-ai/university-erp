@@ -1,0 +1,25 @@
+{
+  "id": "WO-0011",
+  "title": "Wave 2 screens: timetable, attendance, LMS, fees, employees",
+  "agent": "C01",
+  "status": "OPEN",
+  "requestedBy": "Schedule (Phase 2, weeks 15-16)",
+  "branch": "wo/WO-0011-wave-2-screens-timetable-attendance-lms-",
+  "baseRef": "origin/wo/WO-0010-wave-2-fee-records-and-employee-records",
+  "baseCommit": "df2a58e9d08310c448f8adbf0765b0b8714bab19",
+  "createdAt": "2026-12-23T03:42:48Z",
+  "acceptanceChecks": [
+    "Registrar schedules a class and sees clashes explained",
+    "Faculty take attendance for their class; mentors see flagged mentees",
+    "Finance issues invoices and records payments; students see their fees",
+    "HR maintains employee records",
+    "Checked in a browser against staging"
+  ],
+  "history": [
+    {
+      "at": "2026-12-23T03:42:48Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0010-wave-2-fee-records-and-employee-records @ df2a58e9d083"
+    }
+  ]
+}
