@@ -68,8 +68,10 @@ td.danger, .danger { color: var(--danger); }
 .badge.approved { background: #ecfdf3; color: var(--ok); }
 .badge.rejected { background: #fef3f2; color: var(--danger); }
 .alert.info { background: #eff8ff; color: #175cd3; border: 1px solid #b2ddff; }
+.badge.partial, .badge.on_leave { background: #fffaeb; color: var(--warn); }
+.badge.unpaid, .badge.below, .badge.exited, .badge.dropped { background: #fef3f2; color: var(--danger); }
 .badge.submitted, .badge.open { background: #eff8ff; color: #175cd3; }
-.badge.admitted, .badge.active, .badge.published { background: #ecfdf3; color: var(--ok); }
+.badge.paid, .badge.admitted, .badge.active, .badge.published { background: #ecfdf3; color: var(--ok); }
 
 .modal-backdrop { position: fixed; inset: 0; background: rgba(16,24,40,.45); display: grid; place-items: center; z-index: 10; }
 .modal { background: var(--panel); border-radius: 10px; padding: 20px 24px; width: min(560px, 94vw); max-height: 90vh; overflow-y: auto; }

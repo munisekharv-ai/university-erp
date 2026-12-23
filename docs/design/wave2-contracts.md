@@ -49,4 +49,13 @@ M10 Finance and M11 HR are in part 2 below.
 | `GET /api/hr/employees`, `GET /api/hr/employees/{userId}` | ADMIN, HR, HOD, DEAN, AUDITOR |
 | `GET /api/hr/employees/me` | the employee |
 
-Not yet: payroll, payment gateway, refunds (as new negative-entry rows), screens for M05–M07, M10, M11.
+Not yet: payroll, payment gateway, refunds (as new negative-entry rows). Screens: done in WO-0011.
+
+## Screens (WO-0011, 23 Dec)
+Timetable (schedule a class, rooms, clashes explained), Attendance (faculty take
+attendance for their classes, mentees, class summary, mentor assignment; students
+see My attendance), LMS sync, Fees (structure, issue invoices, payments and
+concessions; students see My fees) and Employees (records, leave, exit). Two small
+read endpoints were added for the forms: `GET /api/timetable/faculty` and
+`GET /api/hr/employees/candidates`. Checked in a browser against a staging-configured
+backend; screenshots in `docs/screenshots/wave2/`.

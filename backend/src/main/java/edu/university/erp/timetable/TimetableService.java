@@ -70,7 +70,7 @@ public class TimetableService {
 
         db.sql("SELECT pg_advisory_xact_lock(hashtext('timetable'))").query().listOfRows();
         db.sql("""
-                SELECT s.id, c.code AS "courseCode", s.start_time, s.end_time,
+                SELECT s.id, c.code AS "courseCode", to_char(s.start_time, 'HH24:MI') AS start_time, to_char(s.end_time, 'HH24:MI') AS end_time,
                        CASE WHEN s.faculty_id = ? THEN 'faculty member' ELSE 'room' END AS what
                 FROM timetable_slot s JOIN course_offering o ON o.id = s.offering_id JOIN course c ON c.id = o.course_id
                 WHERE s.day_of_week = ? AND o.academic_year_id = ? AND o.semester % 2 = ? % 2
