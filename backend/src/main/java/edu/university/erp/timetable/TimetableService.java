@@ -91,6 +91,15 @@ public class TimetableService {
         return slot(id);
     }
 
+    /** Active FACULTY users with their HR status (null when they have no employee record yet). */
+    public List<Map<String, Object>> faculty() {
+        return db.sql("""
+                SELECT u.id, u.username, u.full_name AS "fullName", e.employee_no AS "employeeNo", e.status AS "hrStatus"
+                FROM app_user u JOIN app_user_role ur ON ur.user_id = u.id JOIN app_role r ON r.id = ur.role_id
+                LEFT JOIN employee_record e ON e.user_id = u.id
+                WHERE r.code = 'FACULTY' AND u.active ORDER BY u.full_name""").query().listOfRows();
+    }
+
     @Transactional
     public void remove(Long id) {
         Map<String, Object> s = slot(id);

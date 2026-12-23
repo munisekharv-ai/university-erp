@@ -27,6 +27,10 @@ public class TimetableController {
     @PreAuthorize("hasAnyRole('ADMIN','REGISTRAR')")
     public Map<String, Object> room(@Valid @RequestBody TimetableRequests.Room req) { return service.createRoom(req); }
 
+    @GetMapping("/faculty")
+    @PreAuthorize(READ)
+    public List<Map<String, Object>> faculty() { return service.faculty(); }
+
     @GetMapping("/slots")
     @PreAuthorize(READ)
     public List<Map<String, Object>> slots(@RequestParam(required = false) Long offeringId, @RequestParam(required = false) Long facultyId) {

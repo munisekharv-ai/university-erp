@@ -23,6 +23,10 @@ public class HrController {
         return service.list(departmentId, status);
     }
 
+    @GetMapping("/candidates")
+    @PreAuthorize(HR)
+    public List<Map<String, Object>> candidates() { return service.candidates(); }
+
     @GetMapping("/me")
     public Map<String, Object> me() { return service.mine(); }
 

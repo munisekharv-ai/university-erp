@@ -79,6 +79,14 @@ public class HrService {
                 .params(departmentId, departmentId, status, status).query().listOfRows();
     }
 
+    /** Active FACULTY and STAFF accounts that do not have an employee record yet. */
+    public List<Map<String, Object>> candidates() {
+        return db.sql("""
+                SELECT u.id, u.username, u.full_name AS "fullName", u.user_type AS "userType", u.department_id AS "departmentId"
+                FROM app_user u WHERE u.active AND u.user_type IN ('FACULTY','STAFF')
+                  AND NOT EXISTS (SELECT 1 FROM employee_record e WHERE e.user_id = u.id) ORDER BY u.full_name""").query().listOfRows();
+    }
+
     public Map<String, Object> record(Long userId) {
         return db.sql(SQL + " WHERE e.user_id = ?").param(userId).query().listOfRows().stream().findFirst()
                 .orElseThrow(() -> new NotFoundException("Employee record", userId));

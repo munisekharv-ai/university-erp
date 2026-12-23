@@ -15,6 +15,11 @@ import Admissions from './pages/Admissions'
 import Students, { MyRecord } from './pages/Students'
 import Curriculum from './pages/Curriculum'
 import Registration from './pages/Registration'
+import Timetable from './pages/Timetable'
+import Attendance from './pages/Attendance'
+import Lms from './pages/Lms'
+import Fees from './pages/Fees'
+import Employees from './pages/Employees'
 
 export default function App() {
   const { user, loading, logout, hasRole } = useAuth()
@@ -40,6 +45,11 @@ export default function App() {
     { to: '/students', label: 'Students', show: hasRole('ADMIN', 'REGISTRAR', 'ADMISSIONS', 'HOD', 'DEAN', 'AUDITOR', 'COE') },
     { to: '/curriculum', label: 'Curriculum', show: hasRole('ADMIN', 'REGISTRAR', 'HOD', 'DEAN') },
     { to: '/registration', label: 'Course registration', show: hasRole('ADMIN', 'REGISTRAR', 'HOD', 'DEAN', 'FACULTY', 'AUDITOR', 'COE') },
+    { to: '/timetable', label: 'Timetable', show: true },
+    { to: '/attendance', label: hasRole('STUDENT') && !hasRole('FACULTY', 'ADMIN', 'REGISTRAR', 'HOD') ? 'My attendance' : 'Attendance', show: hasRole('ADMIN', 'REGISTRAR', 'HOD', 'DEAN', 'FACULTY', 'AUDITOR', 'STUDENT') },
+    { to: '/lms', label: 'LMS sync', show: hasRole('ADMIN', 'REGISTRAR', 'HOD', 'DEAN', 'FACULTY', 'AUDITOR') },
+    { to: '/fees', label: hasRole('STUDENT') && !hasRole('ADMIN', 'FINANCE', 'REGISTRAR', 'AUDITOR') ? 'My fees' : 'Fees', show: hasRole('ADMIN', 'FINANCE', 'REGISTRAR', 'AUDITOR', 'STUDENT') },
+    { to: '/employees', label: 'Employees', show: hasRole('ADMIN', 'HR', 'HOD', 'DEAN', 'AUDITOR') },
     { to: '/my-record', label: 'My record', show: hasRole('STUDENT') },
     { to: '/exams', label: 'Examinations', show: hasRole('ADMIN', 'COE', 'REGISTRAR', 'AUDITOR', 'HOD', 'DEAN') },
     { to: '/evaluation', label: 'My evaluation', show: hasRole('EVALUATOR') },
@@ -74,6 +84,11 @@ export default function App() {
           <Route path="/students" element={<Students />} />
           <Route path="/curriculum" element={<Curriculum />} />
           <Route path="/registration" element={<Registration />} />
+          <Route path="/timetable" element={<Timetable />} />
+          <Route path="/attendance" element={<Attendance />} />
+          <Route path="/lms" element={<Lms />} />
+          <Route path="/fees" element={<Fees />} />
+          <Route path="/employees" element={<Employees />} />
           <Route path="/my-record" element={<MyRecord />} />
           <Route path="/exams/:examId?" element={<Examinations />} />
           <Route path="/evaluation" element={<Evaluation />} />
