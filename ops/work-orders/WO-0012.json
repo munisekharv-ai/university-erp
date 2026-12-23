@@ -1,0 +1,25 @@
+{
+  "id": "WO-0012",
+  "title": "M12 Procurement, Inventory and Assets",
+  "agent": "M12",
+  "status": "OPEN",
+  "requestedBy": "Ramesh (23 Dec: Start 12 Module)",
+  "branch": "wo/WO-0012-m12-procurement-inventory-and-assets",
+  "baseRef": "origin/wo/WO-0011-wave-2-screens-timetable-attendance-lms-",
+  "baseCommit": "8fe872a958a8ee029b251c298d2330ebc51cb01e",
+  "createdAt": "2026-12-23T10:23:03Z",
+  "acceptanceChecks": [
+    "purchase request approved by the department HOD, never by the requester",
+    "purchase order only from an approved request, within its quantities",
+    "goods receipt within outstanding quantity; assets tagged one per unit; consumables enter stock",
+    "stock cannot go negative; asset register tracks custodian and disposal",
+    "CI green and staging release verified"
+  ],
+  "history": [
+    {
+      "at": "2026-12-23T10:23:03Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0011-wave-2-screens-timetable-attendance-lms- @ 8fe872a958a8"
+    }
+  ]
+}
