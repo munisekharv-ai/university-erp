@@ -1,0 +1,57 @@
+{
+  "version": "v0.6.1",
+  "commit": "4b3376d09373e0bdcd1db518503a65948dc35cd3",
+  "previousVersion": "v0.6.0",
+  "changes": [
+    "4b3376d [WO-0011] Clash message shows HH:MM; status badge colours; screenshots and notes",
+    "ae00669 [WO-0011] Wave 2 screens: Timetable, Attendance, LMS sync, Fees, Employees; faculty and HR candidate lists",
+    "34f53f5 [WO-0011] Open work order: Wave 2 screens: timetable, attendance, LMS, fees, employees",
+    "df2a58e [WO-0010] Verified on staging v0.6.0; release record; tracker"
+  ],
+  "migrations": [],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0011 CI run 51240717635 green",
+      "at": "2026-12-23T03:48:33Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-23T03:48:59Z",
+      "replaced": "v0.6.0",
+      "backup": "staging-before-v0.6.1-20261223T034833.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-23T03:48:33Z",
+      "event": "PREPARED",
+      "note": "commit 4b3376d09373"
+    },
+    {
+      "at": "2026-12-23T03:48:33Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0011 CI run 51240717635 green)"
+    },
+    {
+      "at": "2026-12-23T03:48:34Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.6.1-20261223T034833.dump (200K)"
+    },
+    {
+      "at": "2026-12-23T03:48:45Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.6.0"
+    },
+    {
+      "at": "2026-12-23T03:48:59Z",
+      "event": "VERIFIED",
+      "note": "20 passed, 0 failed"
+    }
+  ]
+}

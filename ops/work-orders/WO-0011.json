@@ -2,7 +2,7 @@
   "id": "WO-0011",
   "title": "Wave 2 screens: timetable, attendance, LMS, fees, employees",
   "agent": "C01",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule (Phase 2, weeks 15-16)",
   "branch": "wo/WO-0011-wave-2-screens-timetable-attendance-lms-",
   "baseRef": "origin/wo/WO-0010-wave-2-fee-records-and-employee-records",
@@ -20,6 +20,12 @@
       "at": "2026-12-23T03:42:48Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0010-wave-2-fee-records-and-employee-records @ df2a58e9d083"
+    },
+    {
+      "at": "2026-12-23T03:52:00Z",
+      "status": "VERIFIED",
+      "note": "Screens checked in a browser; CI run 51240717635 green; released to staging as v0.6.1 with all suites passing",
+      "headCommit": "4b3376d09373e0bdcd1db518503a65948dc35cd3"
     }
   ]
 }
