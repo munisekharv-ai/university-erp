@@ -1,0 +1,58 @@
+{
+  "version": "v0.7.0",
+  "commit": "7832e4a6042d4752ddd175724391d701733309f8",
+  "previousVersion": "v0.6.1",
+  "changes": [
+    "7832e4a [WO-0012] M12 Procurement, Inventory and Assets: requests, HOD approval, orders, receipts, stock, asset register",
+    "e436dd3 [WO-0012] Open work order: M12 Procurement, Inventory and Assets",
+    "8fe872a [WO-0011] Verified on staging v0.6.1; tracker"
+  ],
+  "migrations": [
+    "V8__m12_procurement_inventory_assets.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0012 CI run 51309405790 green",
+      "at": "2026-12-23T10:29:43Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-23T10:30:11Z",
+      "replaced": "v0.6.1",
+      "backup": "staging-before-v0.7.0-20261223T102943.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-23T10:29:43Z",
+      "event": "PREPARED",
+      "note": "commit 7832e4a6042d"
+    },
+    {
+      "at": "2026-12-23T10:29:43Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0012 CI run 51309405790 green)"
+    },
+    {
+      "at": "2026-12-23T10:29:43Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.7.0-20261223T102943.dump (208K)"
+    },
+    {
+      "at": "2026-12-23T10:29:55Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.6.1"
+    },
+    {
+      "at": "2026-12-23T10:30:11Z",
+      "event": "VERIFIED",
+      "note": "52 passed, 0 failed"
+    }
+  ]
+}

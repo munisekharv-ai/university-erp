@@ -2,7 +2,7 @@
   "id": "WO-0012",
   "title": "M12 Procurement, Inventory and Assets",
   "agent": "M12",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Ramesh (23 Dec: Start 12 Module)",
   "branch": "wo/WO-0012-m12-procurement-inventory-and-assets",
   "baseRef": "origin/wo/WO-0011-wave-2-screens-timetable-attendance-lms-",
@@ -20,6 +20,12 @@
       "at": "2026-12-23T10:23:03Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0011-wave-2-screens-timetable-attendance-lms- @ 8fe872a958a8"
+    },
+    {
+      "at": "2026-12-23T10:32:00Z",
+      "status": "VERIFIED",
+      "note": "CI run 51309405790 green; released to staging as v0.7.0 (Flyway 8) with every suite passing, wave3-procurement 52/52",
+      "headCommit": "7832e4a6042d4752ddd175724391d701733309f8"
     }
   ]
 }
