@@ -1,0 +1,25 @@
+{
+  "id": "WO-0013",
+  "title": "M13 Library Management",
+  "agent": "M13",
+  "status": "OPEN",
+  "requestedBy": "Schedule wave 3 (weeks 17-18)",
+  "branch": "wo/WO-0013-m13-library-management",
+  "baseRef": "origin/wo/WO-0012-m12-procurement-inventory-and-assets",
+  "baseCommit": "a41d96e8687ed516c0915a74ff23decbc64a4104",
+  "createdAt": "2026-12-24T03:43:10Z",
+  "acceptanceChecks": [
+    "catalogue titles and copies by accession number",
+    "loan limits and due dates by borrower type; renew once if nobody is waiting",
+    "late returns raise a fine; unpaid fines block new loans",
+    "holds queue when no copy is free and the returned copy is kept for the first in line",
+    "CI green and staging release verified"
+  ],
+  "history": [
+    {
+      "at": "2026-12-24T03:43:10Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0012-m12-procurement-inventory-and-assets @ a41d96e8687e"
+    }
+  ]
+}
