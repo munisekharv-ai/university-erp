@@ -1,0 +1,59 @@
+{
+  "version": "v0.8.0",
+  "commit": "c1de0935b0ee1290493dbeb992a2d30a9dffe151",
+  "previousVersion": "v0.7.0",
+  "changes": [
+    "c1de093 [WO-0013] M13 Library Management: catalogue, loan policy, holds queue, fines",
+    "33d8efe [WO-0013] Open work order: M13 Library Management",
+    "a41d96e [WO-0012] Week 2 report (18-24 Dec); decisions log",
+    "1b12d1e [WO-0012] Verified on staging v0.7.0; tracker"
+  ],
+  "migrations": [
+    "V9__m13_library.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0013 CI run 51503358610 green",
+      "at": "2026-12-24T03:49:03Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-24T03:49:33Z",
+      "replaced": "v0.7.0",
+      "backup": "staging-before-v0.8.0-20261224T034903.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-24T03:49:03Z",
+      "event": "PREPARED",
+      "note": "commit c1de0935b0ee"
+    },
+    {
+      "at": "2026-12-24T03:49:03Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0013 CI run 51503358610 green)"
+    },
+    {
+      "at": "2026-12-24T03:49:04Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.8.0-20261224T034903.dump (260K)"
+    },
+    {
+      "at": "2026-12-24T03:49:15Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.7.0"
+    },
+    {
+      "at": "2026-12-24T03:49:33Z",
+      "event": "VERIFIED",
+      "note": "43 passed, 0 failed"
+    }
+  ]
+}

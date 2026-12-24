@@ -2,7 +2,7 @@
   "id": "WO-0013",
   "title": "M13 Library Management",
   "agent": "M13",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule wave 3 (weeks 17-18)",
   "branch": "wo/WO-0013-m13-library-management",
   "baseRef": "origin/wo/WO-0012-m12-procurement-inventory-and-assets",
@@ -20,6 +20,12 @@
       "at": "2026-12-24T03:43:10Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0012-m12-procurement-inventory-and-assets @ a41d96e8687e"
+    },
+    {
+      "at": "2026-12-24T03:52:00Z",
+      "status": "VERIFIED",
+      "note": "CI run 51503358610 green; released to staging as v0.8.0 (Flyway 9) with every suite passing, wave3-library 43/43",
+      "headCommit": "c1de0935b0ee1290493dbeb992a2d30a9dffe151"
     }
   ]
 }
