@@ -34,3 +34,33 @@ Owner agent: M12. New role: `STORES` (Stores and Purchase Officer).
 ### Checks
 
 `scripts/wave3-procurement.sh`: 52 checks covering vendors and items, request approval rules, order limits, partial and full receipt, asset tagging, stock that cannot go negative, custody, repair and disposal. It runs as its own CI step.
+
+## M13 Library Management (WO-0013, migration V9, package `library`)
+
+Owner agent: M13. New role: `LIBRARIAN`.
+
+### Rules
+
+- **Catalogue.** A title has a unique ISBN; each copy has a unique accession number and a shelf. Anyone signed in can search the catalogue.
+- **Loan policy by borrower type** (table `library_policy`): students 4 books for 14 days at 2.00 a late day; faculty 10 books for 30 days, no fine; staff 4 books for 21 days at 1.00 a late day.
+- **Issue** (librarian only) is refused when the copy is not free, the borrower is at their limit, has unpaid fines, has an inactive account, or has left the university (M11 employee record `EXITED`).
+- **Renewal**, by the borrower or the librarian: once per loan, on or before the due date, and only if nobody is waiting for the title. The new due date counts from the renewal day.
+- **Holds.** A borrower can queue only when no copy is on the shelf, and not for a title they already have. When a copy comes back (or is added), it is kept (`ON_HOLD`) for the first person waiting and can be issued only to them. Cancelling a ready hold passes the copy to the next person.
+- **Fines.** A late return raises a fine (days late times the daily rate). A lost copy closes the loan with a replacement-cost fine. The librarian records payment with an `LIB-nnnnnn` receipt; fines and payments are append-only.
+
+### Endpoints (`/api/library`)
+
+| Method and path | Who |
+|---|---|
+| `GET /titles?q=`, `GET /titles/{id}`, `GET /policy` | anyone signed in |
+| `POST /titles`, `POST /titles/{id}/copies`, `POST /copies/{id}/withdraw` | ADMIN, LIBRARIAN |
+| `POST /loans`, `POST /loans/{id}/return`, `POST /loans/{id}/lost` | ADMIN, LIBRARIAN |
+| `POST /loans/{id}/renew` | the borrower, ADMIN, LIBRARIAN |
+| `GET /loans?userId=&open=`, `GET /fines?userId=&unpaid=` | ADMIN, LIBRARIAN, AUDITOR |
+| `GET /loans/me` | anyone: own loans, holds, fines and unpaid total |
+| `POST /holds`, `POST /holds/{id}/cancel` | the borrower (cancel also ADMIN, LIBRARIAN) |
+| `POST /fines/{id}/pay` | ADMIN, LIBRARIAN |
+
+### Checks
+
+`scripts/wave3-library.sh`: 43 checks, its own CI step.
