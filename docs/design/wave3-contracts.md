@@ -64,3 +64,41 @@ Owner agent: M13. New role: `LIBRARIAN`.
 ### Checks
 
 `scripts/wave3-library.sh`: 43 checks, its own CI step.
+
+## M14 Campus Services (WO-0014, migration V10, package `campus`)
+
+Owner agent: M14. New role: `CAMPUS` (Campus Services Officer; technicians hold the same role).
+
+### Service requests
+
+- **Raise.** Anyone signed in, students included, raises a request with a category (electrical, plumbing, carpentry, housekeeping, IT, hostel, other), a priority and a location. It can name an asset tag from the M12 register, but not a disposed asset. Number `SR-nnnnnn`.
+- **Due time** comes from the SLA table `service_sla`: HIGH 24 hours, MEDIUM 72, LOW 168. Open or assigned requests past their due time are listed with `?overdue=true`.
+- **Assign.** Campus services assigns the request to an active member of campus staff (role `CAMPUS`). It can be reassigned while it is open.
+- **Resolve.** Only the assignee resolves it, with a note.
+- **Confirm or reopen.** Only the person who raised it confirms (`CLOSED`) or reopens it with a reason. A reopened request goes back to the same assignee with a fresh due time, and the reopen count goes up.
+- **Cancel.** The raiser, or campus services, can cancel until it is resolved.
+- People see only the requests they raised; campus services and auditors see all. Every step is an append-only event in `service_request_event`.
+
+### Facility bookings
+
+- Campus services registers facilities (auditorium, seminar hall, sports, guest house) with a capacity.
+- Staff (not students) request a booking. It is refused if it overlaps a requested or approved booking of the same facility (back-to-back is fine), or if attendees exceed capacity. The service checks this and a database trigger backs it up.
+- Campus services approves or rejects (with a reason); the booker or campus services can cancel, which frees the slot.
+
+### Endpoints (`/api/campus`)
+
+| Method and path | Who |
+|---|---|
+| `POST /requests`, `GET /requests/mine`, `GET /requests/{id}` | anyone signed in (own requests) |
+| `GET /requests?status=&overdue=` | ADMIN, CAMPUS, AUDITOR |
+| `GET /requests/assigned`, `POST /requests/{id}/assign`, `/resolve` | ADMIN, CAMPUS (resolve: the assignee only) |
+| `POST /requests/{id}/confirm`, `/reopen` | the raiser |
+| `POST /requests/{id}/cancel` | the raiser, ADMIN, CAMPUS |
+| `GET /facilities`, `GET /facilities/{id}/bookings?from=&to=` | anyone signed in |
+| `POST /facilities`, `GET /bookings`, `POST /bookings/{id}/approve`, `/reject` | ADMIN, CAMPUS (list also AUDITOR) |
+| `POST /bookings` | staff roles (not students) |
+| `POST /bookings/{id}/cancel` | the booker, ADMIN, CAMPUS |
+
+### Checks
+
+`scripts/wave3-campus.sh`: 40 checks, its own CI step. The setup receives two projectors through M12 and disposes of one, so the asset link is tested end to end. This covers the wave 3 "service request" demonstration.

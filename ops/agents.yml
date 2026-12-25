@@ -21,7 +21,7 @@ modules:
   - { id: M11, name: HR, Payroll, and Faculty Management,   package: hr,          wave: 15-16, status: built }
   - { id: M12, name: Procurement, Inventory, and Assets,    package: procurement, wave: 17-18, status: built }
   - { id: M13, name: Library Management,                    package: library,     wave: 17-18, status: built }
-  - { id: M14, name: Campus Services,                       package: campus,      wave: 17-18 }
+  - { id: M14, name: Campus Services,                       package: campus,      wave: 17-18, status: built }
   - { id: M15, name: Student Support and Grievances,        package: support,     wave: 17-18 }
   - { id: M16, name: Training, Internships, and Placements, package: placement,   wave: 19-20 }
   - { id: M17, name: Research and Innovation,               package: research,    wave: 19-20 }

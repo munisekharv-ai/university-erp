@@ -93,6 +93,11 @@ jobs:
           API: http://localhost:8080/api
         run: bash scripts/wave3-library.sh 2>&1 | tee wave3-library.log; exit ${PIPESTATUS[0]}
 
+      - name: Wave 3 service requests and facility bookings (M14)
+        env:
+          API: http://localhost:8080/api
+        run: bash scripts/wave3-campus.sh 2>&1 | tee wave3-campus.log; exit ${PIPESTATUS[0]}
+
       - name: Restart recovery drill (Week 9)
         env:
           API: http://localhost:8080/api
