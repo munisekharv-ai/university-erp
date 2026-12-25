@@ -2,7 +2,7 @@
   "id": "WO-0014",
   "title": "M14 Campus Services",
   "agent": "M14",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule wave 3 (weeks 17-18)",
   "branch": "wo/WO-0014-m14-campus-services",
   "baseRef": "origin/wo/WO-0013-m13-library-management",
@@ -20,6 +20,12 @@
       "at": "2026-12-25T03:42:46Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0013-m13-library-management @ 81541b750864"
+    },
+    {
+      "at": "2026-12-25T03:50:00Z",
+      "status": "VERIFIED",
+      "note": "CI run 51719347772 green; released to staging as v0.9.0 (Flyway 10) with every suite passing, wave3-campus 40/40",
+      "headCommit": "396eebc14a21f0b69afed8fca7905afd85c91861"
     }
   ]
 }
