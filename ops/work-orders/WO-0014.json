@@ -1,0 +1,25 @@
+{
+  "id": "WO-0014",
+  "title": "M14 Campus Services",
+  "agent": "M14",
+  "status": "OPEN",
+  "requestedBy": "Schedule wave 3 (weeks 17-18)",
+  "branch": "wo/WO-0014-m14-campus-services",
+  "baseRef": "origin/wo/WO-0013-m13-library-management",
+  "baseCommit": "81541b750864098d19ca5ef63be6ba6b7ff1e70f",
+  "createdAt": "2026-12-25T03:42:46Z",
+  "acceptanceChecks": [
+    "service requests with category, priority and a due time from the SLA",
+    "assignment to campus staff; only the assignee resolves; the requester confirms or reopens",
+    "a request can name an asset from the M12 register",
+    "facility bookings never overlap and need approval",
+    "CI green and staging release verified"
+  ],
+  "history": [
+    {
+      "at": "2026-12-25T03:42:46Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0013-m13-library-management @ 81541b750864"
+    }
+  ]
+}
