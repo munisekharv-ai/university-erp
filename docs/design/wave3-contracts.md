@@ -102,3 +102,40 @@ Owner agent: M14. New role: `CAMPUS` (Campus Services Officer; technicians hold 
 ### Checks
 
 `scripts/wave3-campus.sh`: 40 checks, its own CI step. The setup receives two projectors through M12 and disposes of one, so the asset link is tested end to end. This covers the wave 3 "service request" demonstration.
+
+## M15 Student Support and Grievances (WO-0015, migration V11, package `support`)
+
+Owner agent: M15. New roles: `GRIEVANCE` (Grievance Redressal Cell) and `COUNSELLOR`.
+
+### Grievances
+
+- **Raise.** Only enrolled students raise grievances. Number `GRV-nnnnnn`. The handling office has 15 days (`dueOn`).
+- **Routing** (table `grievance_route`): academic → HOD of the student's department; examination → COE; fees → finance; hostel → campus services; harassment → grievance cell (confidential); other → grievance cell.
+- **Confidentiality.** Harassment complaints are visible only to the student and the grievance cell, not to admins or auditors. Other grievances are visible to the student, the handling office (an HOD sees only their department), and read-only to admins and auditors.
+- **Fee link (M10).** A fee grievance can cite an invoice, but only the student's own.
+- **Flow.** The handler takes the case (`IN_REVIEW`) and resolves it with a note. The student accepts (`CLOSED`) or appeals once (`ESCALATED`, with a fresh 15 days). A cell member who did not handle the case gives the final decision (`DECIDED`). The student can withdraw before it is resolved. Every step is an append-only event.
+
+### Counselling
+
+- Counsellors publish slots (15–120 minutes, in person or online); a counsellor's slots cannot overlap and must be in the future.
+- A student books a free future slot, at most one live appointment per day. The student or the counsellor can cancel, which reopens the slot.
+- The counsellor closes the session as completed or no-show, with an optional note. Notes live in their own table and are readable only by the counsellor who wrote them; appointment lists show only whether a note exists.
+
+### Endpoints (`/api/support`)
+
+| Method and path | Who |
+|---|---|
+| `POST /grievances`, `GET /grievances/mine`, `POST /grievances/{id}/accept`, `/appeal`, `/withdraw` | the student |
+| `GET /grievances?status=&overdue=` | handling offices, the cell, ADMIN and AUDITOR (each sees only what is listed above) |
+| `GET /grievances/{id}` | the student, the handling office, the cell; ADMIN and AUDITOR unless confidential |
+| `POST /grievances/{id}/take`, `/resolve` | the handling office or the cell |
+| `POST /grievances/{id}/decide` | GRIEVANCE (not the member who handled it) |
+| `POST /counselling/slots` | COUNSELLOR |
+| `GET /counselling/slots`, `GET /counselling/appointments/mine` | anyone signed in |
+| `POST /counselling/appointments` | STUDENT |
+| `POST /counselling/appointments/{id}/cancel` | the student or the counsellor |
+| `POST /counselling/appointments/{id}/complete`, `GET .../note` | the counsellor of that appointment |
+
+### Checks
+
+`scripts/wave3-support.sh`: 50 checks, its own CI step.
