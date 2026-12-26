@@ -1,0 +1,25 @@
+{
+  "id": "WO-0015",
+  "title": "M15 Student Support and Grievances",
+  "agent": "M15",
+  "status": "OPEN",
+  "requestedBy": "Schedule wave 3 (weeks 17-18)",
+  "branch": "wo/WO-0015-m15-student-support-and-grievances",
+  "baseRef": "origin/wo/WO-0014-m14-campus-services",
+  "baseCommit": "1e578a726c3ac841660a10665f2238b8679c9160",
+  "createdAt": "2026-12-26T03:42:49Z",
+  "acceptanceChecks": [
+    "grievances routed by category to the right office; harassment complaints visible only to the grievance cell",
+    "the student accepts a resolution or appeals to the grievance cell, whose decision is final",
+    "a fee grievance can cite only the student's own invoice (M10 link)",
+    "counselling slots booked once; session notes private to the counsellor",
+    "CI green and staging release verified"
+  ],
+  "history": [
+    {
+      "at": "2026-12-26T03:42:49Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0014-m14-campus-services @ 1e578a726c3a"
+    }
+  ]
+}
