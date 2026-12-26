@@ -1,0 +1,58 @@
+{
+  "version": "v0.10.0",
+  "commit": "8ebb4e4e3dd06de2bc065729c2ab8b3bc595a622",
+  "previousVersion": "v0.9.0",
+  "changes": [
+    "8ebb4e4 [WO-0015] M15 Student Support and Grievances: routed grievances with confidentiality and appeal, counselling",
+    "cc8743c [WO-0015] Open work order: M15 Student Support and Grievances",
+    "1e578a7 [WO-0014] Verified on staging v0.9.0; tracker"
+  ],
+  "migrations": [
+    "V11__m15_student_support.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0015 CI run 51892374240 green",
+      "at": "2026-12-26T03:48:31Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-26T03:49:07Z",
+      "replaced": "v0.9.0",
+      "backup": "staging-before-v0.10.0-20261226T034831.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-26T03:48:31Z",
+      "event": "PREPARED",
+      "note": "commit 8ebb4e4e3dd0"
+    },
+    {
+      "at": "2026-12-26T03:48:31Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0015 CI run 51892374240 green)"
+    },
+    {
+      "at": "2026-12-26T03:48:32Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.10.0-20261226T034831.dump (328K)"
+    },
+    {
+      "at": "2026-12-26T03:48:43Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.9.0"
+    },
+    {
+      "at": "2026-12-26T03:49:07Z",
+      "event": "VERIFIED",
+      "note": "50 passed, 0 failed"
+    }
+  ]
+}

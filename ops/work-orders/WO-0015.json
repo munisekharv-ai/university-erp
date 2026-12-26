@@ -2,7 +2,7 @@
   "id": "WO-0015",
   "title": "M15 Student Support and Grievances",
   "agent": "M15",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule wave 3 (weeks 17-18)",
   "branch": "wo/WO-0015-m15-student-support-and-grievances",
   "baseRef": "origin/wo/WO-0014-m14-campus-services",
@@ -20,6 +20,12 @@
       "at": "2026-12-26T03:42:49Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0014-m14-campus-services @ 1e578a726c3a"
+    },
+    {
+      "at": "2026-12-26T03:50:00Z",
+      "status": "VERIFIED",
+      "note": "CI run 51892374240 green; released to staging as v0.10.0 (Flyway 11) with every suite passing, wave3-support 50/50",
+      "headCommit": "8ebb4e4e3dd06de2bc065729c2ab8b3bc595a622"
     }
   ]
 }
