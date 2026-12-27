@@ -139,3 +139,43 @@ Owner agent: M15. New roles: `GRIEVANCE` (Grievance Redressal Cell) and `COUNSEL
 ### Checks
 
 `scripts/wave3-support.sh`: 50 checks, its own CI step.
+
+## M20 Transport Management (WO-0016, migration V12, package `transport`)
+
+Owner agent: M20. New role: `TRANSPORT` (Transport Officer).
+
+### Rules
+
+- **Routes** have a fee per semester, ordered stops whose pickup times get later along the route, and one vehicle. A vehicle runs only one active route, and its seats cap how many passes the route carries in a semester.
+- **Apply.** An enrolled, active student applies for a route, a stop on that route, and a semester. A student holds at most one live pass or application per semester. Number `TP-nnnnnn`.
+- **Approve.** Transport approves only when the route has a vehicle and a free seat. Approval asks M10 to issue a separate `TRANSPORT` fee invoice for the route fee (line `TRANSPORT_<route>`), and the pass is linked to that invoice.
+- **Active only when paid.** The pass shows `AWAITING_PAYMENT` until the linked invoice is `PAID` in M10 (payments and concessions are recorded there as usual), then `ACTIVE`. The on-board check (`GET /passes/check/{passNo}`) reports valid only for an active pass.
+- **Reject or cancel.** Transport rejects an application with a reason. The student or transport cancels a pass, which frees the seat; the invoice stays in M10, and any refund is a finance decision.
+
+### Change to M10
+
+`fee_invoice` now has a `purpose` (`TUITION` or `TRANSPORT`); a student can hold one invoice per purpose for a semester. Tuition generation counts only tuition invoices, so it behaves exactly as before. `FinanceService.issueSingle` lets other modules raise a one-line invoice in the same numbering series. Invoice responses include `purpose`.
+
+### Endpoints (`/api/transport`)
+
+| Method and path | Who |
+|---|---|
+| `GET/POST /vehicles`, `POST /routes`, `POST /routes/{id}/stops`, `POST /routes/{id}/vehicle` | ADMIN, TRANSPORT |
+| `GET /routes`, `GET /routes/{id}` | anyone signed in |
+| `POST /passes`, `GET /passes/mine` | STUDENT |
+| `GET /passes?routeId=&status=` | ADMIN, TRANSPORT, FINANCE, AUDITOR |
+| `GET /passes/{id}` | the student, or those staff roles |
+| `POST /passes/{id}/approve`, `/reject`, `GET /passes/check/{passNo}` | ADMIN, TRANSPORT |
+| `POST /passes/{id}/cancel` | the student or ADMIN, TRANSPORT |
+
+### Checks
+
+`scripts/wave3-transport.sh`: 35 checks, its own CI step. It includes the wave 3 demonstration: a pass is approved, its transport invoice appears in M10 beside the tuition invoice, a part payment leaves the pass waiting, and paying the balance makes it valid on board.
+
+## Wave 3 demonstration (weeks 17–18): complete
+
+| Demonstration | Where it is shown |
+|---|---|
+| An asset receipt | M12: goods received against a purchase order create tagged assets in the register (`wave3-procurement.sh`) |
+| A service request | M14: a request naming an M12 asset is assigned, resolved, reopened and closed (`wave3-campus.sh`) |
+| A transport pass linked to the appropriate fee record | M20: the pass is valid only once its M10 transport invoice is paid (`wave3-transport.sh`) |

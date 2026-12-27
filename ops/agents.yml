@@ -27,5 +27,5 @@ modules:
   - { id: M17, name: Research and Innovation,               package: research,    wave: 19-20 }
   - { id: M18, name: Quality Assurance and Accreditation,   package: accreditation, wave: 19-20 }
   - { id: M19, name: Alumni and Convocation,                package: alumni,      wave: 19-20 }
-  - { id: M20, name: Transport Management,                  package: transport,   wave: 17-18 }
+  - { id: M20, name: Transport Management,                  package: transport,   wave: 17-18, status: built }
   - { id: M21, name: Outreach and Extension Activities,     package: outreach,    wave: 19-20 }

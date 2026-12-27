@@ -58,7 +58,7 @@ public class FinanceService {
         List<Map<String, Object>> students = db.sql("""
                 SELECT s.student_id AS id, s.roll_no AS "rollNo" FROM student_profile s
                 WHERE s.program_id = ? AND s.current_semester = ? AND s.status = 'ACTIVE'
-                  AND NOT EXISTS (SELECT 1 FROM fee_invoice f WHERE f.student_id = s.student_id AND f.academic_year_id = ? AND f.semester = ?)
+                  AND NOT EXISTS (SELECT 1 FROM fee_invoice f WHERE f.student_id = s.student_id AND f.academic_year_id = ? AND f.semester = ? AND f.purpose = 'TUITION')
                 ORDER BY s.roll_no""").params(req.programId(), req.semester(), req.academicYearId(), req.semester()).query().listOfRows();
         long seq = db.sql("SELECT count(*) FROM fee_invoice WHERE academic_year_id = ?").param(req.academicYearId()).query(Long.class).single();
         int issued = 0;
@@ -75,7 +75,7 @@ public class FinanceService {
         }
         long already = db.sql("""
                 SELECT count(*) FROM fee_invoice f JOIN student_profile s ON s.student_id = f.student_id
-                WHERE s.program_id = ? AND f.academic_year_id = ? AND f.semester = ?""")
+                WHERE s.program_id = ? AND f.academic_year_id = ? AND f.semester = ? AND f.purpose = 'TUITION'""")
                 .params(req.programId(), req.academicYearId(), req.semester()).query(Long.class).single() - issued;
         return Map.of("issued", issued, "alreadyInvoiced", already, "invoiceTotal", total);
     }
@@ -109,6 +109,28 @@ public class FinanceService {
                 .params(invoiceId, req.amount(), req.reason(), CurrentUser.username()).update();
         audit.record("CONCESSION", "FEE_INVOICE", invoiceId, req.amount() + ": " + req.reason());
         return invoice(invoiceId);
+    }
+
+    /**
+     * Issues one invoice with a single line for another module (M20 transport). Numbered in the same series as
+     * tuition invoices; at most one invoice per student, year, semester and purpose.
+     */
+    @Transactional
+    public Long issueSingle(Long studentId, Long academicYearId, int semester, String purpose, String component, BigDecimal amount) {
+        String year = db.sql("SELECT code FROM academic_year WHERE id = ?").param(academicYearId).query(String.class).single();
+        db.sql("SELECT pg_advisory_xact_lock(hashtext('fee_invoice_no'))").query().listOfRows();
+        if (db.sql("SELECT count(*) FROM fee_invoice WHERE student_id = ? AND academic_year_id = ? AND semester = ? AND purpose = ?")
+                .params(studentId, academicYearId, semester, purpose).query(Long.class).single() > 0)
+            throw new BusinessException("The student already has a " + purpose.toLowerCase() + " invoice for that semester.");
+        long seq = db.sql("SELECT count(*) FROM fee_invoice WHERE academic_year_id = ?").param(academicYearId).query(Long.class).single();
+        String no = "INV-" + year + "-" + String.format("%06d", seq + 1);
+        Long inv = db.sql("""
+                INSERT INTO fee_invoice (invoice_no, student_id, academic_year_id, semester, total, created_by, purpose)
+                VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id""")
+                .params(no, studentId, academicYearId, semester, amount, CurrentUser.username(), purpose).query(Long.class).single();
+        db.sql("INSERT INTO fee_invoice_line (invoice_id, component, amount) VALUES (?, ?, ?)").params(inv, component, amount).update();
+        audit.record("ISSUE", "FEE_INVOICE", inv, no + " (" + purpose + ") to student " + studentId + " for " + amount);
+        return inv;
     }
 
     public Map<String, Object> invoice(Long id) {
@@ -151,7 +173,7 @@ public class FinanceService {
 
     private static final String INVOICE_SQL = """
             SELECT f.id, f.invoice_no AS "invoiceNo", f.student_id AS "studentId", s.roll_no AS "rollNo", u.full_name AS "fullName",
-                   y.code AS "academicYear", f.semester, f.total,
+                   y.code AS "academicYear", f.semester, f.purpose, f.total,
                    coalesce((SELECT sum(amount) FROM fee_concession c WHERE c.invoice_id = f.id), 0) AS concessions,
                    coalesce((SELECT sum(amount) FROM fee_payment p WHERE p.invoice_id = f.id), 0) AS paid,
                    f.total - coalesce((SELECT sum(amount) FROM fee_concession c WHERE c.invoice_id = f.id), 0)
