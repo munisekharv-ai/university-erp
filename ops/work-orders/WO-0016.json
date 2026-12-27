@@ -1,0 +1,25 @@
+{
+  "id": "WO-0016",
+  "title": "M20 Transport Management",
+  "agent": "M20",
+  "status": "OPEN",
+  "requestedBy": "Schedule wave 3 (weeks 17-18)",
+  "branch": "wo/WO-0016-m20-transport-management",
+  "baseRef": "origin/wo/WO-0015-m15-student-support-and-grievances",
+  "baseCommit": "58ce466ed1347c3bb83cf18d1a4d894bf27d1493",
+  "createdAt": "2026-12-27T03:43:01Z",
+  "acceptanceChecks": [
+    "routes with ordered stops, a fee and a vehicle whose seats cap the passes",
+    "a student applies for a route and stop; approval raises a transport fee invoice in M10",
+    "the pass becomes active only when that invoice is paid",
+    "passes can be cancelled, freeing the seat",
+    "CI green and staging release verified"
+  ],
+  "history": [
+    {
+      "at": "2026-12-27T03:43:01Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0015-m15-student-support-and-grievances @ 58ce466ed134"
+    }
+  ]
+}
