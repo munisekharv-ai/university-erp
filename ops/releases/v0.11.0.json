@@ -1,0 +1,58 @@
+{
+  "version": "v0.11.0",
+  "commit": "7e140c1b31d6b33361aa41cb79090b66ca3388f6",
+  "previousVersion": "v0.10.0",
+  "changes": [
+    "7e140c1 [WO-0016] M20 Transport Management: routes, seats, passes linked to an M10 transport invoice",
+    "84d6406 [WO-0016] Open work order: M20 Transport Management",
+    "58ce466 [WO-0015] Verified on staging v0.10.0; tracker"
+  ],
+  "migrations": [
+    "V12__m20_transport.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0016 CI run 52052543929 green",
+      "at": "2026-12-27T03:48:27Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-27T03:49:06Z",
+      "replaced": "v0.10.0",
+      "backup": "staging-before-v0.11.0-20261227T034827.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-27T03:48:27Z",
+      "event": "PREPARED",
+      "note": "commit 7e140c1b31d6"
+    },
+    {
+      "at": "2026-12-27T03:48:27Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0016 CI run 52052543929 green)"
+    },
+    {
+      "at": "2026-12-27T03:48:28Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.11.0-20261227T034827.dump (368K)"
+    },
+    {
+      "at": "2026-12-27T03:48:39Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.10.0"
+    },
+    {
+      "at": "2026-12-27T03:49:06Z",
+      "event": "VERIFIED",
+      "note": "35 passed, 0 failed"
+    }
+  ]
+}
