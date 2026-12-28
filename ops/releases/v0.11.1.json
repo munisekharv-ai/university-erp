@@ -1,0 +1,56 @@
+{
+  "version": "v0.11.1",
+  "commit": "74af3b5b332d9ae328dc6b79980b67ab9609b252",
+  "previousVersion": "v0.11.0",
+  "changes": [
+    "74af3b5 [WO-0017] Wave 3 screens: procurement, library, campus services, student support, transport",
+    "19950ba [WO-0017] Open work order: Wave 3 screens: procurement, library, campus services, student support, transport",
+    "f1d1a7b [WO-0016] Verified on staging v0.11.0; wave 3 complete; tracker"
+  ],
+  "migrations": [],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0017 CI run 52219723284 green",
+      "at": "2026-12-28T03:52:08Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-28T03:52:53Z",
+      "replaced": "v0.11.0",
+      "backup": "staging-before-v0.11.1-20261228T035208.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-28T03:52:08Z",
+      "event": "PREPARED",
+      "note": "commit 74af3b5b332d"
+    },
+    {
+      "at": "2026-12-28T03:52:08Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0017 CI run 52219723284 green)"
+    },
+    {
+      "at": "2026-12-28T03:52:09Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.11.1-20261228T035208.dump (404K)"
+    },
+    {
+      "at": "2026-12-28T03:52:22Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.11.0"
+    },
+    {
+      "at": "2026-12-28T03:52:53Z",
+      "event": "VERIFIED",
+      "note": "35 passed, 0 failed"
+    }
+  ]
+}

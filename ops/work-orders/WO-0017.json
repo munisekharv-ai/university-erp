@@ -2,7 +2,7 @@
   "id": "WO-0017",
   "title": "Wave 3 screens: procurement, library, campus services, student support, transport",
   "agent": "C02",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule wave 3 (weeks 17-18): screens",
   "branch": "wo/WO-0017-wave-3-screens-procurement-library-campu",
   "baseRef": "origin/wo/WO-0016-m20-transport-management",
@@ -19,6 +19,12 @@
       "at": "2026-12-28T03:42:47Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0016-m20-transport-management @ f1d1a7b71934"
+    },
+    {
+      "at": "2026-12-28T03:55:00Z",
+      "status": "VERIFIED",
+      "note": "Screens checked in a browser (24 screenshots); CI run 52219723284 green; released to staging as v0.11.1 with all ten suites passing",
+      "headCommit": "74af3b5b332d9ae328dc6b79980b67ab9609b252"
     }
   ]
 }
