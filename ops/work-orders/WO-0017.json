@@ -1,0 +1,24 @@
+{
+  "id": "WO-0017",
+  "title": "Wave 3 screens: procurement, library, campus services, student support, transport",
+  "agent": "C02",
+  "status": "OPEN",
+  "requestedBy": "Schedule wave 3 (weeks 17-18): screens",
+  "branch": "wo/WO-0017-wave-3-screens-procurement-library-campu",
+  "baseRef": "origin/wo/WO-0016-m20-transport-management",
+  "baseCommit": "f1d1a7b719348fd584d712f2297e01c2822b86ea",
+  "createdAt": "2026-12-28T03:42:47Z",
+  "acceptanceChecks": [
+    "each wave 3 module has a working screen for its staff role",
+    "students see their own loans, requests, grievances, counselling and transport pass",
+    "checked in a browser with screenshots",
+    "CI green and staging release verified"
+  ],
+  "history": [
+    {
+      "at": "2026-12-28T03:42:47Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0016-m20-transport-management @ f1d1a7b71934"
+    }
+  ]
+}
