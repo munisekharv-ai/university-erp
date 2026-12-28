@@ -179,3 +179,17 @@ Owner agent: M20. New role: `TRANSPORT` (Transport Officer).
 | An asset receipt | M12: goods received against a purchase order create tagged assets in the register (`wave3-procurement.sh`) |
 | A service request | M14: a request naming an M12 asset is assigned, resolved, reopened and closed (`wave3-campus.sh`) |
 | A transport pass linked to the appropriate fee record | M20: the pass is valid only once its M10 transport invoice is paid (`wave3-transport.sh`) |
+
+## Wave 3 screens (WO-0017)
+
+Five new screens, each in the side menu for the roles that use it. Screenshots are in `docs/screenshots/wave3/`, taken against a test database seeded by the five wave 3 check scripts.
+
+| Screen | Staff view | Student and staff self-service |
+|---|---|---|
+| Procurement and assets (M12) | Purchase requests with HOD approve or reject; place an order from an approved request; receive goods (new asset tags are listed); items and stock with issue; asset register with history, transfer, repair and disposal | Raise a purchase request (faculty, HOD); "Assets I hold" |
+| Library (M13) | Issue and return desk with borrower lookup, overdue flags, return and lost; catalogue with new titles and copies; unpaid fines with payment | "My library": loans with renew, place in the hold queue, fines |
+| Campus services (M14) | All requests with status and overdue filters, assign or reassign; "Assigned to me" with resolve; facility bookings with approve, reject and cancel | Raise a service request; confirm a fix or reopen it; book a facility (staff) and see a day's bookings |
+| Student support (M15) | Grievance queue (each office sees only its own; admins and auditors see no confidential cases); take, resolve, and decide appeals (grievance cell); counsellors offer slots, close sessions and keep private notes | Raise a grievance (a fee grievance can pick one of the student's invoices); accept, appeal or withdraw; book and cancel counselling |
+| Transport (M20) | Passes with approve and reject; routes, stops and vehicle assignment; check a pass by number | Apply for a pass; see whether it is waiting for payment or active, and which invoice to pay |
+
+Two small endpoints were added for the screens: `GET /api/library/borrowers?q=` (librarian lookup) and `GET /api/campus/staff` (campus staff with their open request counts). Library fines now include the borrower's name.

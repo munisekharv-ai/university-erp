@@ -97,6 +97,10 @@ call $ADMIN POST /hr/employees "{\"userId\":$F1,\"employeeNo\":\"LE$RUN\",\"depa
 call $ADMIN POST /hr/employees/$F1/exit '{"exitedOn":"2026-12-20","reason":"Contract ended"}'
 issue "BC$RUN-5" $F1 2026-12-22; check "an employee who has left cannot borrow (M11 link)" "$CODE $(jq -r '.detail|test("left")' <<<"$BODY")" "409 true"
 
+echo "== M13 Desk lookup (screens)"
+call $LIB GET "/library/borrowers?q=chitra%20student"; check "the desk finds a borrower by name" "$(jq -r '.[0].fullName' <<<"$BODY")" "Chitra Student"
+call $ST1 GET "/library/borrowers?q=chitra"; check "students cannot look up borrowers" "$CODE" "403"
+
 echo
 echo "Result: $PASS passed, $FAIL failed"
 [[ $FAIL -eq 0 ]]

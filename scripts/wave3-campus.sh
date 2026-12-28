@@ -94,6 +94,10 @@ call $HOD POST /campus/bookings/$B1/cancel; check "someone else cannot cancel th
 call $FAC POST /campus/bookings/$B1/cancel; check "the booker cancels" "$(jq -r .status <<<"$BODY")" "CANCELLED"
 book $HOD "Department meeting" 80 2027-01-15T12:00 2027-01-15T14:00; check "the freed slot can be booked again" "$CODE" "200"
 
+echo "== M14 Staff list for assignment (screens)"
+call $OFF GET /campus/staff; check "the officer sees campus staff with their open requests" "$(jq -r "map(select(.id==$TU))[0].fullName" <<<"$BODY")" "Ravi Electrician"
+call $STU GET /campus/staff; check "students cannot list campus staff" "$CODE" "403"
+
 echo
 echo "Result: $PASS passed, $FAIL failed"
 [[ $FAIL -eq 0 ]]

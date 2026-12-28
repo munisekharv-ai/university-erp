@@ -90,3 +90,13 @@ fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px
 .profile { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; }
 .profile dt { color: var(--muted); }
 .profile dd { margin: 0; }
+.badge.in_use, .badge.available, .badge.closed, .badge.decided, .badge.received, .badge.completed, .badge.ready { background: #ecfdf3; color: var(--ok); }
+.badge.under_repair, .badge.on_loan, .badge.on_hold, .badge.assigned, .badge.in_review, .badge.awaiting_payment, .badge.partly_received, .badge.waiting, .badge.escalated, .badge.requested, .badge.applied, .badge.booked, .badge.issued, .badge.ordered { background: #fffaeb; color: var(--warn); }
+.badge.disposed, .badge.lost, .badge.withdrawn, .badge.cancelled, .badge.no_show { background: #f2f4f7; color: var(--muted); }
+.badge.resolved { background: #eff8ff; color: #175cd3; }
+.badge.overdue { background: #fef3f2; color: var(--danger); }
+.lines { width: 100%; margin: 6px 0 10px; }
+.lines td { padding: 4px; }
+.lines input, .lines select { width: 100%; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }

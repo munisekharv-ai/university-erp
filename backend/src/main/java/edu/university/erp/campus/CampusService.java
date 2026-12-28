@@ -146,6 +146,15 @@ public class CampusService {
         return r;
     }
 
+    /** Active campus services staff, with how many requests each holds now, for assignment. */
+    public List<Map<String, Object>> staff() {
+        return db.sql("""
+                SELECT u.id, u.full_name AS "fullName", u.username,
+                       (SELECT count(*) FROM service_request r WHERE r.assigned_to = u.id AND r.status = 'ASSIGNED') AS "openRequests"
+                FROM app_user u JOIN app_user_role ur ON ur.user_id = u.id JOIN app_role ro ON ro.id = ur.role_id
+                WHERE ro.code = 'CAMPUS' AND u.active ORDER BY u.full_name""").query().listOfRows();
+    }
+
     // ---- facilities
 
     @Transactional

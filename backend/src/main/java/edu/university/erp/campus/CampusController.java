@@ -52,6 +52,9 @@ public class CampusController {
     @PostMapping("/requests/{id}/cancel")
     public Map<String, Object> cancel(@PathVariable Long id, @Valid @RequestBody CampusRequests.Reason req) { return service.cancel(id, req.reason()); }
 
+    @GetMapping("/staff") @PreAuthorize(DESK)
+    public List<Map<String, Object>> staff() { return service.staff(); }
+
     // facilities and bookings
     @GetMapping("/facilities")
     public List<Map<String, Object>> facilities() { return service.facilities(); }

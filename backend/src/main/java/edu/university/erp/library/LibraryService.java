@@ -81,6 +81,18 @@ public class LibraryService {
         return t;
     }
 
+    /** Desk lookup: active students, faculty and staff whose name, username or roll number matches. */
+    public List<Map<String, Object>> borrowers(String q) {
+        String like = "%" + q.trim().toLowerCase() + "%";
+        return db.sql("""
+                SELECT u.id, u.username, u.full_name AS "fullName", u.user_type AS "userType", sp.roll_no AS "rollNo",
+                       (SELECT count(*) FROM library_loan l WHERE l.user_id = u.id AND l.returned_on IS NULL) AS "openLoans"
+                FROM app_user u LEFT JOIN student_profile sp ON sp.student_id = u.id
+                WHERE u.active AND u.user_type IN ('STUDENT','FACULTY','STAFF')
+                  AND (lower(u.full_name) LIKE ? OR lower(u.username) LIKE ? OR lower(COALESCE(sp.roll_no, '')) LIKE ?)
+                ORDER BY u.full_name LIMIT 20""").params(like, like, like).query().listOfRows();
+    }
+
     public List<Map<String, Object>> policy() {
         return db.sql("SELECT borrower_type AS \"borrowerType\", max_loans AS \"maxLoans\", loan_days AS \"loanDays\", fine_per_day AS \"finePerDay\" FROM library_policy ORDER BY borrower_type")
                 .query().listOfRows();
@@ -332,6 +344,6 @@ public class LibraryService {
             FROM library_hold h JOIN book_title t ON t.id = h.title_id LEFT JOIN book_copy c ON c.id = h.copy_id""";
 
     private static final String FINE_SQL = """
-            SELECT f.id, f.loan_id AS "loanId", f.user_id AS "userId", f.amount, f.reason, p.receipt_no AS "receiptNo", p.paid_at AS "paidAt"
-            FROM library_fine f LEFT JOIN library_fine_payment p ON p.fine_id = f.id""";
+            SELECT f.id, f.loan_id AS "loanId", f.user_id AS "userId", fu.full_name AS "borrower", f.amount, f.reason, p.receipt_no AS "receiptNo", p.paid_at AS "paidAt"
+            FROM library_fine f JOIN app_user fu ON fu.id = f.user_id LEFT JOIN library_fine_payment p ON p.fine_id = f.id""";
 }

@@ -20,6 +20,11 @@ import Attendance from './pages/Attendance'
 import Lms from './pages/Lms'
 import Fees from './pages/Fees'
 import Employees from './pages/Employees'
+import Procurement from './pages/Procurement'
+import Library from './pages/Library'
+import Campus from './pages/Campus'
+import Support from './pages/Support'
+import Transport from './pages/Transport'
 
 export default function App() {
   const { user, loading, logout, hasRole } = useAuth()
@@ -50,6 +55,11 @@ export default function App() {
     { to: '/lms', label: 'LMS sync', show: hasRole('ADMIN', 'REGISTRAR', 'HOD', 'DEAN', 'FACULTY', 'AUDITOR') },
     { to: '/fees', label: hasRole('STUDENT') && !hasRole('ADMIN', 'FINANCE', 'REGISTRAR', 'AUDITOR') ? 'My fees' : 'Fees', show: hasRole('ADMIN', 'FINANCE', 'REGISTRAR', 'AUDITOR', 'STUDENT') },
     { to: '/employees', label: 'Employees', show: hasRole('ADMIN', 'HR', 'HOD', 'DEAN', 'AUDITOR') },
+    { to: '/procurement', label: 'Procurement and assets', show: hasRole('ADMIN', 'STORES', 'HOD', 'DEAN', 'FACULTY', 'REGISTRAR', 'FINANCE', 'AUDITOR') },
+    { to: '/library', label: 'Library', show: true },
+    { to: '/campus', label: 'Campus services', show: true },
+    { to: '/support', label: 'Student support', show: hasRole('STUDENT', 'HOD', 'COE', 'FINANCE', 'CAMPUS', 'GRIEVANCE', 'COUNSELLOR', 'ADMIN', 'AUDITOR') },
+    { to: '/transport', label: 'Transport', show: hasRole('STUDENT', 'ADMIN', 'TRANSPORT') },
     { to: '/my-record', label: 'My record', show: hasRole('STUDENT') },
     { to: '/exams', label: 'Examinations', show: hasRole('ADMIN', 'COE', 'REGISTRAR', 'AUDITOR', 'HOD', 'DEAN') },
     { to: '/evaluation', label: 'My evaluation', show: hasRole('EVALUATOR') },
@@ -89,6 +99,11 @@ export default function App() {
           <Route path="/lms" element={<Lms />} />
           <Route path="/fees" element={<Fees />} />
           <Route path="/employees" element={<Employees />} />
+          <Route path="/procurement" element={<Procurement />} />
+          <Route path="/library" element={<Library />} />
+          <Route path="/campus" element={<Campus />} />
+          <Route path="/support" element={<Support />} />
+          <Route path="/transport" element={<Transport />} />
           <Route path="/my-record" element={<MyRecord />} />
           <Route path="/exams/:examId?" element={<Examinations />} />
           <Route path="/evaluation" element={<Evaluation />} />

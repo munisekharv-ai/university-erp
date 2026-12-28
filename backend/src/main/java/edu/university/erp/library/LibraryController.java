@@ -33,6 +33,9 @@ public class LibraryController {
     @PostMapping("/copies/{id}/withdraw") @PreAuthorize(DESK)
     public Map<String, Object> withdraw(@PathVariable Long id) { return service.withdraw(id); }
 
+    @GetMapping("/borrowers") @PreAuthorize(DESK)
+    public List<Map<String, Object>> borrowers(@RequestParam String q) { return service.borrowers(q); }
+
     @GetMapping("/policy")
     public List<Map<String, Object>> policy() { return service.policy(); }
 
