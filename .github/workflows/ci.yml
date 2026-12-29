@@ -108,6 +108,11 @@ jobs:
           API: http://localhost:8080/api
         run: bash scripts/wave3-transport.sh 2>&1 | tee wave3-transport.log; exit ${PIPESTATUS[0]}
 
+      - name: Wave 4 placements and internships (M16)
+        env:
+          API: http://localhost:8080/api
+        run: bash scripts/wave4-placement.sh 2>&1 | tee wave4-placement.log; exit ${PIPESTATUS[0]}
+
       - name: Restart recovery drill (Week 9)
         env:
           API: http://localhost:8080/api
