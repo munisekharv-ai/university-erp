@@ -1,0 +1,45 @@
+{
+  "version": "v0.12.0",
+  "commit": "a4fc31157ab9e71932d2b6f96b582beb70ddbe6a",
+  "previousVersion": "v0.11.1",
+  "changes": [
+    "a4fc311 WO-0018 M16: placement drives, rounds, one-offer policy and internships",
+    "98f8bdb [WO-0018] Open work order: M16 Training, Internships and Placements",
+    "b7b8b4c [WO-0017] Verified on staging v0.11.1; tracker"
+  ],
+  "migrations": [
+    "V13__m16_placements.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0018 CI run 52443659455 green",
+      "at": "2026-12-29T03:49:49Z"
+    }
+  ],
+  "deployments": [],
+  "history": [
+    {
+      "at": "2026-12-29T03:49:49Z",
+      "event": "PREPARED",
+      "note": "commit a4fc31157ab9"
+    },
+    {
+      "at": "2026-12-29T03:49:49Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0018 CI run 52443659455 green)"
+    },
+    {
+      "at": "2026-12-29T03:49:50Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.12.0-20261229T034949.dump (424K)"
+    },
+    {
+      "at": "2026-12-29T03:49:59Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.11.1"
+    }
+  ]
+}
