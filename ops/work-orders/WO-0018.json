@@ -2,7 +2,7 @@
   "id": "WO-0018",
   "title": "M16 Training, Internships and Placements",
   "agent": "M16",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule wave 4 (weeks 19-20)",
   "branch": "wo/WO-0018-m16-training-internships-and-placements",
   "baseRef": "origin/wo/WO-0017-wave-3-screens-procurement-library-campu",
@@ -20,6 +20,12 @@
       "at": "2026-12-29T03:42:43Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0017-wave-3-screens-procurement-library-campu @ b7b8b4c546b6"
+    },
+    {
+      "at": "2026-12-29T03:50:41Z",
+      "status": "VERIFIED",
+      "note": "CI run 52443659455 green; staging v0.12.0 verified, all eleven suites pass (placement 60)",
+      "headCommit": "a4fc31157ab9e71932d2b6f96b582beb70ddbe6a"
     }
   ]
 }
