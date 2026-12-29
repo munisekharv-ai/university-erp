@@ -1,0 +1,25 @@
+{
+  "id": "WO-0018",
+  "title": "M16 Training, Internships and Placements",
+  "agent": "M16",
+  "status": "OPEN",
+  "requestedBy": "Schedule wave 4 (weeks 19-20)",
+  "branch": "wo/WO-0018-m16-training-internships-and-placements",
+  "baseRef": "origin/wo/WO-0017-wave-3-screens-procurement-library-campu",
+  "baseCommit": "b7b8b4c546b6426bee82a02b6c6e38db1a0b9ad2",
+  "createdAt": "2026-12-29T03:42:43Z",
+  "acceptanceChecks": [
+    "placement drives with eligibility by program, semester and published results",
+    "students apply once; applications move through rounds to an offer",
+    "one-offer policy: a student who accepts an offer cannot apply further unless the drive is a dream drive",
+    "internships recorded with a faculty mentor and completion",
+    "CI green and staging release verified"
+  ],
+  "history": [
+    {
+      "at": "2026-12-29T03:42:43Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0017-wave-3-screens-procurement-library-campu @ b7b8b4c546b6"
+    }
+  ]
+}
