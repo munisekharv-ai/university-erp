@@ -21,3 +21,19 @@ Owner: M16 agent. New role: `PLACEMENT` (Training and Placement Officer).
 
 Verification: `scripts/wave4-placement.sh` (60 checks), which publishes real M09 results through the exam pipeline
 before testing eligibility.
+
+## M17 Research and Innovation (WO-0019, migration V14, package `research`)
+
+Owner: M17 agent. New role: `RESEARCH` (Research Office, which acts as the research committee).
+
+| Contract | Rule |
+|---|---|
+| Proposals | Drafted by a faculty member, who becomes the principal investigator (PI), with co-investigators (faculty) and scholars, dates, a funding agency and a requested budget by head (equipment, consumables, travel, manpower, contingency, overhead). Numbered `RP-00000`. Only the PI edits a draft or a proposal sent back, and only the PI submits. |
+| Review | The research office reviews a submitted proposal. Approval sanctions every requested head at or below the amount requested; sending back for revision and rejecting need comments. Nobody reviews their own proposal. Every step is kept in the append-only `project_review` log. |
+| Spending | Recorded by the PI or a co-PI on an approved project, against a sanctioned head, dated within the project. A head can never go past its sanction (checked in the service and by a table constraint). Expenses are append-only. A closed project takes no more spending. |
+| Visibility | The research office, deans, IQAC and auditors see every project; faculty see the projects they lead or belong to. |
+| Outputs | Journal and conference papers, book chapters and patents are claimed by their author with a DOI or patent number (optional only for book chapters), indexing (Scopus, Web of Science, UGC-CARE) and optionally a project they are on. An identifier can be held by one live claim. Outputs count only once the research office verifies them; a rejection needs a reason. |
+| Reporting | `/research/report` gives projects by status with sanctioned and spent totals, verified outputs by kind and indexing, and per-department funded projects, sanctions and verified outputs. It is the research evidence that M18 Accreditation reads. |
+
+Verification: `scripts/wave4-research.sh` (49 checks).
+
