@@ -1,0 +1,54 @@
+{
+  "version": "v0.13.1",
+  "commit": "f8c74855b0f6b637cc5e36bc2f2981325873e31b",
+  "previousVersion": "v0.13.0",
+  "changes": [
+    "f8c7485 Test run ids unique across days; repair v0.12.0 and v0.13.0 release records"
+  ],
+  "migrations": [],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0019 CI run 52674331058 green",
+      "at": "2026-12-30T03:53:46Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-30T03:54:35Z",
+      "replaced": "v0.13.0",
+      "backup": "staging-before-v0.13.1-20261230T035346.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-30T03:53:46Z",
+      "event": "PREPARED",
+      "note": "commit f8c74855b0f6"
+    },
+    {
+      "at": "2026-12-30T03:53:46Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0019 CI run 52674331058 green)"
+    },
+    {
+      "at": "2026-12-30T03:53:46Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.13.1-20261230T035346.dump (516K)"
+    },
+    {
+      "at": "2026-12-30T03:53:59Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.13.0"
+    },
+    {
+      "at": "2026-12-30T03:54:35Z",
+      "event": "VERIFIED",
+      "note": "49 passed, 0 failed"
+    }
+  ]
+}
