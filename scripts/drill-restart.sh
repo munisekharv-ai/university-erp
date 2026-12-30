@@ -9,7 +9,7 @@ set -uo pipefail
 API=${API:-http://localhost:8081/api}
 BASE=${API%/api}
 RESTART_CMD=${RESTART_CMD:-docker compose -p erp-staging -f docker-compose.yml -f docker-compose.staging.yml restart backend}
-RUN=D$(date +%H%M%S); PASS=0; FAIL=0
+RUN=D$(printf %07d $(( $(date +%s) % 10000000 ))); PASS=0; FAIL=0
 ok() { PASS=$((PASS+1)); echo "  PASS  $*"; }; bad() { FAIL=$((FAIL+1)); echo "  FAIL  $*"; }
 check() { [[ "$2" == "$3" ]] && ok "$1" || bad "$1 (expected '$3', got '$2')"; }
 call() { local out; out=$(curl -s -w '\n%{http_code}' -X "$2" "$API$3" -H "Authorization: Bearer $1" -H 'Content-Type: application/json' ${4:+-d "$4"}); CODE=${out##*$'\n'}; BODY=${out%$'\n'*}; }

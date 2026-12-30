@@ -4,7 +4,7 @@
 set -uo pipefail
 API=${API:-http://localhost:8080/api}
 ADMIN_PASSWORD=${ADMIN_PASSWORD:-Admin@123}
-RUN=$(date +%H%M%S)
+RUN=$(printf %07d $(( $(date +%s) % 10000000 )))   # unique for about 115 days, so daily runs never reuse names
 PASS=0; FAIL=0
 ok()   { PASS=$((PASS+1)); echo "  PASS  $*"; }
 bad()  { FAIL=$((FAIL+1)); echo "  FAIL  $*"; }

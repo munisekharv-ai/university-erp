@@ -19,7 +19,15 @@
       "at": "2026-12-29T03:49:49Z"
     }
   ],
-  "deployments": [],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-29T03:49:59Z",
+      "replaced": "v0.11.1",
+      "backup": "staging-before-v0.12.0-20261229T034949.dump",
+      "status": "SUPERSEDED"
+    }
+  ],
   "history": [
     {
       "at": "2026-12-29T03:49:49Z",
@@ -40,6 +48,11 @@
       "at": "2026-12-29T03:49:59Z",
       "event": "DEPLOYED_TO_STAGING",
       "note": "replaced v0.11.1"
+    },
+    {
+      "at": "2026-12-30T03:51:39Z",
+      "event": "VERIFIED",
+      "note": "recorded on 30 Dec: all 11 suites passed on 29 Dec (backups/verify-staging-v0.12.0.log); the verify command exited the release script before it could log this"
     }
   ]
 }

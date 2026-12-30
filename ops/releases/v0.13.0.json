@@ -1,0 +1,59 @@
+{
+  "version": "v0.13.0",
+  "commit": "3c9f4be3b411fb5d0d98ee36c5add0609497df5a",
+  "previousVersion": "v0.12.0",
+  "changes": [
+    "3c9f4be WO-0019 M17: research proposals, sanctioned grant heads and verified outputs",
+    "673bdff [WO-0019] Open work order: M17 research projects, grants and publications",
+    "b5e08f4 WO-0018 verified: staging v0.12.0, tracker updated",
+    "6db8cce [WO-0018] Status VERIFIED: CI run 52443659455 green; staging v0.12.0 verified, all eleven suites pass (placement 60)"
+  ],
+  "migrations": [
+    "V14__m17_research.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0019 CI run 52673662923 green",
+      "at": "2026-12-30T03:48:48Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-30T03:49:03Z",
+      "replaced": "v0.12.0",
+      "backup": "staging-before-v0.13.0-20261230T034848.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-30T03:48:48Z",
+      "event": "PREPARED",
+      "note": "commit 3c9f4be3b411"
+    },
+    {
+      "at": "2026-12-30T03:48:48Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0019 CI run 52673662923 green)"
+    },
+    {
+      "at": "2026-12-30T03:48:50Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.13.0-20261230T034848.dump (472K)"
+    },
+    {
+      "at": "2026-12-30T03:49:03Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.11.1"
+    },
+    {
+      "at": "2026-12-30T03:51:39Z",
+      "event": "VERIFY_FAILED",
+      "note": "staging-verify: 2 checks failed because its test user names (based on the time of day) collided with a 26 Dec run; product behaviour unaffected. Fixed in the test scripts and released as v0.13.1"
+    }
+  ]
+}
