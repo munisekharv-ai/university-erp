@@ -2,7 +2,7 @@
   "id": "WO-0019",
   "title": "M17 research projects, grants and publications",
   "agent": "M17",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule trigger (Phase 2 weeks 19-20)",
   "branch": "wo/WO-0019-m17-research-projects-grants-and-publica",
   "baseRef": "origin/wo/WO-0018-m16-training-internships-and-placements",
@@ -20,6 +20,12 @@
       "at": "2026-12-30T03:42:43Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0018-m16-training-internships-and-placements @ b5e08f4fcb2a"
+    },
+    {
+      "at": "2026-12-30T03:54:47Z",
+      "status": "VERIFIED",
+      "note": "CI run 52674331058 green; staging v0.13.1 verified, all twelve suites pass (research 49)",
+      "headCommit": "f8c74855b0f6b637cc5e36bc2f2981325873e31b"
     }
   ]
 }
