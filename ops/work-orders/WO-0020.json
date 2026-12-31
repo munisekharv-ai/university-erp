@@ -1,0 +1,24 @@
+{
+  "id": "WO-0020",
+  "title": "M18 accreditation cycles, metrics and evidence",
+  "agent": "M18",
+  "status": "OPEN",
+  "requestedBy": "Schedule trigger (Phase 2 weeks 19-20)",
+  "branch": "wo/WO-0020-m18-accreditation-cycles-metrics-and-evi",
+  "baseRef": "origin/wo/WO-0019-m17-research-projects-grants-and-publica",
+  "baseCommit": "3d423024bc1ebe3bbd13d372ec5965693b867b00",
+  "createdAt": "2026-12-31T03:43:14Z",
+  "acceptanceChecks": [
+    "accreditation cycles with metrics owned by named staff",
+    "metrics computed from approved results, placements, internships, grants and verified publications, each with a trace to its source records",
+    "evidence attached and metrics approved by IQAC before a cycle can be submitted",
+    "CI green and staging release verified"
+  ],
+  "history": [
+    {
+      "at": "2026-12-31T03:43:14Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0019-m17-research-projects-grants-and-publica @ 3d423024bc1e"
+    }
+  ]
+}
