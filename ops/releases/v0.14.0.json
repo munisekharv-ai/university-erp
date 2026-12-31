@@ -1,0 +1,59 @@
+{
+  "version": "v0.14.0",
+  "commit": "f3ab3ad6550dd313569862f230f9c7fbbd56bccc",
+  "previousVersion": "v0.13.1",
+  "changes": [
+    "f3ab3ad WO-0020 M18: accreditation cycles with metrics traced to ERP records",
+    "91fa71c [WO-0020] Open work order: M18 accreditation cycles, metrics and evidence",
+    "3d42302 WO-0019 verified: staging v0.13.1, tracker updated",
+    "2db8d4d [WO-0019] Status VERIFIED: CI run 52674331058 green; staging v0.13.1 verified, all twelve suites pass (research 49)"
+  ],
+  "migrations": [
+    "V15__m18_accreditation.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0020 CI run 52896425802 green",
+      "at": "2026-12-31T03:49:50Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2026-12-31T03:50:33Z",
+      "replaced": "v0.13.1",
+      "backup": "staging-before-v0.14.0-20261231T034950.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-31T03:49:50Z",
+      "event": "PREPARED",
+      "note": "commit f3ab3ad6550d"
+    },
+    {
+      "at": "2026-12-31T03:49:50Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0020 CI run 52896425802 green)"
+    },
+    {
+      "at": "2026-12-31T03:49:52Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.14.0-20261231T034950.dump (540K)"
+    },
+    {
+      "at": "2026-12-31T03:50:01Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.13.1"
+    },
+    {
+      "at": "2026-12-31T03:50:33Z",
+      "event": "VERIFIED",
+      "note": "38 passed, 0 failed"
+    }
+  ]
+}
