@@ -118,6 +118,11 @@ jobs:
           API: http://localhost:8080/api
         run: bash scripts/wave4-research.sh 2>&1 | tee wave4-research.log; exit ${PIPESTATUS[0]}
 
+      - name: Wave 4 accreditation metrics traced to ERP records (M18)
+        env:
+          API: http://localhost:8080/api
+        run: bash scripts/wave4-accreditation.sh 2>&1 | tee wave4-accreditation.log; exit ${PIPESTATUS[0]}
+
       - name: Restart recovery drill (Week 9)
         env:
           API: http://localhost:8080/api

@@ -37,3 +37,19 @@ Owner: M17 agent. New role: `RESEARCH` (Research Office, which acts as the resea
 
 Verification: `scripts/wave4-research.sh` (49 checks).
 
+## M18 Quality Assurance and Accreditation (WO-0020, migration V15, package `accreditation`)
+
+Owner: M18 agent. Uses the existing `IQAC` role; deans and auditors can read.
+
+| Contract | Rule |
+|---|---|
+| Cycles | Opened by the IQAC for NAAC, NBA or NIRF, with an academic year, a reporting period and optionally one department (NBA is per program). Numbered `AC-00000`. |
+| Metrics | Each has a code unique in its cycle (for example 2.6.3), a title, a source and an owner, who must be active staff or faculty. Sources: `MANUAL`, or computed from ERP records. |
+| Computed sources | `PASS_PERCENTAGE`: CURRENT published results (M09) for the cycle's academic year, traced to each exam, its award release numbers and the count of approved marks (M08) behind them. `PLACEMENT_PERCENTAGE`: students placed out of students who applied to placement drives closing in the period, traced to the drives (M16). `INTERNSHIPS_COMPLETED`: completed internships ending in the period (M16). `RESEARCH_GRANTS`: sanctioned amounts of approved projects starting in the period, traced to project numbers (M17). `VERIFIED_PUBLICATIONS`: verified outputs in the period's years, by kind, with identifiers (M17). All filter by the cycle's department when it has one. A computed value cannot be typed in, and a value cannot be computed when there are no source records. |
+| Workflow | The owner (or the IQAC) computes or attaches evidence; only the owner enters a manual value and submits. A manual value needs at least one piece of evidence. The IQAC approves, or returns with a comment, but never a metric it owns. Approved metrics are frozen. Every step is in the append-only `metric_event` log; evidence is append-only too. |
+| Submission | A cycle is submitted only when it has metrics and every one is approved. A submitted cycle changes no further. `/accreditation/cycles/{id}/report` is the submission pack: values, units, evidence, traces and history. |
+
+Verification: `scripts/wave4-accreditation.sh` (38 checks). It publishes real exam results, runs a placement drive and an
+internship, sanctions a research project and verifies a paper, then checks that each metric's value and trace match
+those records exactly.
+
