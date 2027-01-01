@@ -53,3 +53,19 @@ Verification: `scripts/wave4-accreditation.sh` (38 checks). It publishes real ex
 internship, sanctions a research project and verifies a paper, then checks that each metric's value and trace match
 those records exactly.
 
+## M19 Alumni and Convocation (WO-0021, migration V16, package `alumni`)
+
+Owner: M19 agent. New roles: `ALUMNI` (granted at conferral) and `ALUMNI_OFFICE`. The registrar runs convocations.
+
+| Contract | Rule |
+|---|---|
+| Convocation | Opened by the registrar with a ceremony date (not in the past) and a minimum number of credits. Numbered `CV-00000`. |
+| Nomination | All ACTIVE students of a program. A student already conferred, or waiting in another open convocation, is skipped, so nominating twice adds nobody. A student held in a conferred convocation can be nominated to the next one. |
+| Clearance | Academic: credits earned (CURRENT results with grade point above 0, from M09) at least the minimum, and no CURRENT fail. Fees: no balance on any invoice (M10), after concessions and payments. Library: no open loan and no unpaid fine (M13). A graduand is CLEARED or HELD with every reason, and can see their own status and reasons. |
+| Conferral | Runs the clearance again, then for each cleared graduand: certificate `DEG-<year>-<id>`, CGPA, class (8.0 and above first with distinction, 6.5 first, 5.0 second, otherwise pass), student record GRADUATED (M02), the ALUMNI role and an alumni profile. Held graduands stay held. A conferred convocation is closed. |
+| Verification | `GET /convocation/verify/{certificateNo}` works without signing in, for employers. It returns validity, name, program, year and class, and nothing else. |
+| Alumni | Alumni keep their own profile (contact, employer, city) and choose whether to be listed. Other alumni see listed alumni without email; the alumni office sees everyone. The office runs events with a capacity; alumni sign up once; a full or cancelled event takes no more. `/alumni/report` gives alumni and employment by year, degree classes and event turnout. |
+
+Verification: `scripts/wave4-alumni.sh` (43 checks). It publishes two exams, invoices and pays fees and lends a library
+book, then follows four students through clearance, holds, conferral, verification and alumni life.
+
