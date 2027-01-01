@@ -1,0 +1,59 @@
+{
+  "version": "v0.15.0",
+  "commit": "0f6a5acb742eef50d8cff7c48cdf6243156c248f",
+  "previousVersion": "v0.14.0",
+  "changes": [
+    "0f6a5ac WO-0021 M19: convocation clearance, degree conferral and alumni",
+    "45a9873 [WO-0021] Open work order: M19 convocation, degrees and alumni",
+    "a312b7c WO-0020 verified: staging v0.14.0, week 3 report, tracker updated",
+    "8de2cc7 [WO-0020] Status VERIFIED: CI run 52896425802 green; staging v0.14.0 verified, all thirteen suites pass (accreditation 38)"
+  ],
+  "migrations": [
+    "V16__m19_convocation_alumni.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0021 CI run 53084289303 green",
+      "at": "2027-01-01T03:49:53Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2027-01-01T03:50:49Z",
+      "replaced": "v0.14.0",
+      "backup": "staging-before-v0.15.0-20270101T034953.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2027-01-01T03:49:53Z",
+      "event": "PREPARED",
+      "note": "commit 0f6a5acb742e"
+    },
+    {
+      "at": "2027-01-01T03:49:53Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0021 CI run 53084289303 green)"
+    },
+    {
+      "at": "2027-01-01T03:49:55Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.15.0-20270101T034953.dump (588K)"
+    },
+    {
+      "at": "2027-01-01T03:50:06Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.14.0"
+    },
+    {
+      "at": "2027-01-01T03:50:49Z",
+      "event": "VERIFIED",
+      "note": "43 passed, 0 failed"
+    }
+  ]
+}
