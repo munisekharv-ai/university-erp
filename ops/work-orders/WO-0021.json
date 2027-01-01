@@ -1,0 +1,24 @@
+{
+  "id": "WO-0021",
+  "title": "M19 convocation, degrees and alumni",
+  "agent": "M19",
+  "status": "OPEN",
+  "requestedBy": "Schedule trigger (Phase 2 weeks 19-20)",
+  "branch": "wo/WO-0021-m19-convocation-degrees-and-alumni",
+  "baseRef": "origin/wo/WO-0020-m18-accreditation-cycles-metrics-and-evi",
+  "baseCommit": "a312b7c19a40803e837689c45c989f95eaa5dd15",
+  "createdAt": "2027-01-01T03:42:50Z",
+  "acceptanceChecks": [
+    "graduands cleared on credits, backlogs, fees and library dues before a convocation",
+    "degrees conferred with a certificate number, CGPA and class, and verifiable",
+    "graduates become alumni with a profile, directory and events",
+    "CI green and staging release verified"
+  ],
+  "history": [
+    {
+      "at": "2027-01-01T03:42:50Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0020-m18-accreditation-cycles-metrics-and-evi @ a312b7c19a40"
+    }
+  ]
+}
