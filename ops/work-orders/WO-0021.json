@@ -2,7 +2,7 @@
   "id": "WO-0021",
   "title": "M19 convocation, degrees and alumni",
   "agent": "M19",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule trigger (Phase 2 weeks 19-20)",
   "branch": "wo/WO-0021-m19-convocation-degrees-and-alumni",
   "baseRef": "origin/wo/WO-0020-m18-accreditation-cycles-metrics-and-evi",
@@ -19,6 +19,12 @@
       "at": "2027-01-01T03:42:50Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0020-m18-accreditation-cycles-metrics-and-evi @ a312b7c19a40"
+    },
+    {
+      "at": "2027-01-01T03:50:59Z",
+      "status": "VERIFIED",
+      "note": "CI run 53084289303 green; staging v0.15.0 verified, all fourteen suites pass (alumni 43)",
+      "headCommit": "0f6a5acb742eef50d8cff7c48cdf6243156c248f"
     }
   ]
 }
