@@ -1,0 +1,24 @@
+{
+  "id": "WO-0023",
+  "title": "M21 outreach and extension activities",
+  "agent": "M21",
+  "status": "OPEN",
+  "requestedBy": "Schedule trigger (Phase 2 weeks 19-20)",
+  "branch": "wo/WO-0023-m21-outreach-and-extension-activities",
+  "baseRef": "origin/wo/WO-0022-m22-pbas-faculty-appraisal",
+  "baseCommit": "f8af9055ab28600fca690a5cb4c7568ff816b8d3",
+  "createdAt": "2027-01-02T03:42:53Z",
+  "acceptanceChecks": [
+    "outreach activities proposed, approved, held and verified with evidence",
+    "student participation hours recorded and visible to each student",
+    "verified outreach traced into accreditation reporting",
+    "CI green and staging release verified"
+  ],
+  "history": [
+    {
+      "at": "2027-01-02T03:42:53Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0022-m22-pbas-faculty-appraisal @ f8af9055ab28"
+    }
+  ]
+}
