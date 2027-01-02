@@ -12,7 +12,7 @@ public final class AccreditationRequests {
                         Long departmentId, @NotNull LocalDate periodFrom, @NotNull LocalDate periodTo) {}
 
     public record Metric(@NotBlank @Size(max = 20) String code, @NotBlank @Size(max = 300) String title,
-                         @NotNull @Pattern(regexp = "MANUAL|PASS_PERCENTAGE|PLACEMENT_PERCENTAGE|INTERNSHIPS_COMPLETED|RESEARCH_GRANTS|VERIFIED_PUBLICATIONS") String source,
+                         @NotNull @Pattern(regexp = "MANUAL|PASS_PERCENTAGE|PLACEMENT_PERCENTAGE|INTERNSHIPS_COMPLETED|RESEARCH_GRANTS|VERIFIED_PUBLICATIONS|OUTREACH_ACTIVITIES") String source,
                          @Size(max = 20) String unit, @NotNull Long ownerId) {}
 
     public record Value(@NotNull @DecimalMin("0") BigDecimal value, @Size(max = 1000) String note) {}

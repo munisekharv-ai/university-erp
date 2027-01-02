@@ -133,6 +133,11 @@ jobs:
           API: http://localhost:8080/api
         run: bash scripts/pbas.sh 2>&1 | tee pbas.log; exit ${PIPESTATUS[0]}
 
+      - name: Wave 4 outreach traced into accreditation (M21)
+        env:
+          API: http://localhost:8080/api
+        run: bash scripts/wave4-outreach.sh 2>&1 | tee wave4-outreach.log; exit ${PIPESTATUS[0]}
+
       - name: Restart recovery drill (Week 9)
         env:
           API: http://localhost:8080/api

@@ -69,3 +69,31 @@ Owner: M19 agent. New roles: `ALUMNI` (granted at conferral) and `ALUMNI_OFFICE`
 Verification: `scripts/wave4-alumni.sh` (43 checks). It publishes two exams, invoices and pays fees and lends a library
 book, then follows four students through clearance, holds, conferral, verification and alumni life.
 
+## M21 Outreach and Extension Activities (WO-0023, migration V18, package `outreach`)
+
+Owner: M21 agent. New role: `OUTREACH` (outreach coordinator, for NSS, NCC and extension).
+
+| Contract | Rule |
+|---|---|
+| Proposal | Faculty or staff propose an NSS, NCC, extension, community or awareness activity with a partner, place and date (not in the past). Numbered `OA-00000`. |
+| Approval | The outreach coordinator approves or rejects (with a reason), never an activity they organise. |
+| Recording | Once the date has come, only the organiser lists the participating ACTIVE students with hours (up to 24; each student once; the list can be replaced until completion) and attaches evidence (append-only). Completion needs a report, at least one participant and at least one piece of evidence. |
+| Verification | The coordinator verifies a completed activity, or sends it back to approved with a reason. Every step is in the append-only `outreach_event` log. |
+| What counts | Only verified activities: in each student's extension record (`/outreach/me`, activities and total hours), in `/outreach/report` (by kind and department, with pending counts), and in the M18 metric `OUTREACH_ACTIVITIES` (migration V18 adds it). That metric counts verified activities held in the cycle's period for its department, traced to each activity number with its students and hours. |
+
+Verification: `scripts/wave4-outreach.sh` (31 checks), ending with an accreditation cycle whose outreach metric is
+computed, approved and submitted.
+
+## Wave 4 demonstration (weeks 19–20)
+
+Schedule check: "Trace approved assessment and outreach evidence into reporting. Verify the initial placement,
+research, and graduation workflows." Staging v0.17.0, 2 Jan 2027, all sixteen suites passing.
+
+| Demonstration | Where it is shown | Evidence |
+|---|---|---|
+| Approved assessment evidence into reporting | M18 `PASS_PERCENTAGE` is computed from CURRENT results of M08 approved marks released to M09, and its trace names each exam, its award releases and the number of approved marks | `wave4-accreditation.sh`: 75.00% from 4 results, traced to the exam, release 1 and 4 approved marks |
+| Outreach evidence into reporting | M18 `OUTREACH_ACTIVITIES` counts only coordinator-verified M21 activities with evidence, traced to activity numbers, students and hours | `wave4-outreach.sh`: 2 verified activities, 19 hours, the rejected and unverified ones left out, carried into a submitted cycle report |
+| Placement workflow | M16 eligibility from published results, rounds, offer, one-offer rule | `wave4-placement.sh` (60 checks) |
+| Research workflow | M17 proposal review, sanctioned budget heads, spending limits, verified outputs | `wave4-research.sh` (49 checks) |
+| Graduation workflow | M19 clearance on credits, fails, fees and library dues, then conferral, certificate and alumni record | `wave4-alumni.sh` (43 checks) |
+

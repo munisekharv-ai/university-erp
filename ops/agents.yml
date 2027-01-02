@@ -28,5 +28,5 @@ modules:
   - { id: M18, name: Quality Assurance and Accreditation,   package: accreditation, wave: 19-20, status: built }
   - { id: M19, name: Alumni and Convocation,                package: alumni,      wave: 19-20, status: built }
   - { id: M20, name: Transport Management,                  package: transport,   wave: 17-18, status: built }
-  - { id: M21, name: Outreach and Extension Activities,     package: outreach,    wave: 19-20 }
+  - { id: M21, name: Outreach and Extension Activities,     package: outreach,    wave: 19-20, status: built }
   - { id: M22, name: Performance Based Appraisal System (PBAS), package: pbas,   wave: 19-20, status: built }

@@ -30,7 +30,7 @@ public class AccreditationService {
     private static final Set<String> READERS = Set.of("ADMIN", "IQAC", "DEAN", "AUDITOR");
     private static final Set<String> IQAC = Set.of("ADMIN", "IQAC");
     private static final Map<String, String> UNITS = Map.of("PASS_PERCENTAGE", "%", "PLACEMENT_PERCENTAGE", "%", "INTERNSHIPS_COMPLETED", "count",
-            "RESEARCH_GRANTS", "INR", "VERIFIED_PUBLICATIONS", "count");
+            "RESEARCH_GRANTS", "INR", "VERIFIED_PUBLICATIONS", "count", "OUTREACH_ACTIVITIES", "count");
     private final JdbcClient db;
     private final AuditService audit;
     private final ObjectMapper json;
@@ -236,6 +236,16 @@ public class AccreditationService {
                            json_build_object('byKind', (SELECT COALESCE(json_object_agg(kind, n), '{}'::json) FROM (SELECT kind, count(*) AS n FROM o GROUP BY kind) k),
                                'identifiers', (SELECT COALESCE(json_agg(identifier ORDER BY identifier), '[]'::json) FROM o WHERE identifier IS NOT NULL))::text AS trace
                     FROM o""").params(from.getYear(), to.getYear(), dept, dept).query().singleRow();
+            case "OUTREACH_ACTIVITIES" -> db.sql("""
+                    WITH a AS (
+                        SELECT a.id, a.activity_no, a.kind, (SELECT count(*) FROM outreach_participant p WHERE p.activity_id = a.id) AS students,
+                               (SELECT COALESCE(sum(hours), 0) FROM outreach_participant p WHERE p.activity_id = a.id) AS hours
+                        FROM outreach_activity a
+                        WHERE a.status = 'VERIFIED' AND a.held_on BETWEEN ? AND ? AND (CAST(? AS BIGINT) IS NULL OR a.department_id = ?))
+                    SELECT CAST(count(*) AS NUMERIC(16,2)) AS value,
+                           json_build_object('participations', COALESCE(sum(students), 0), 'hours', COALESCE(sum(hours), 0),
+                               'activities', (SELECT COALESCE(json_agg(json_build_object('activityNo', activity_no, 'kind', kind, 'students', students, 'hours', hours) ORDER BY activity_no), '[]'::json) FROM a))::text AS trace
+                    FROM a""").params(from, to, dept, dept).query().singleRow();
             default -> throw new BusinessException("Unknown source " + source);
         };
     }
