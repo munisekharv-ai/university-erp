@@ -45,7 +45,11 @@ The first start downloads images and libraries and takes 5 to 10 minutes. Later 
 
 **Default sign-in:** username `admin`, password `Admin@123`. Change it on the Profile page after signing in. To start with a different password, set `ERP_ADMIN_PASSWORD` before the first start.
 
-Data is kept in the Docker volume `erp-pg` between restarts. `docker compose down -v` deletes it and the next start begins with an empty database. If port 3000, 8080 or 5432 is already used on your computer, change the left-hand number of that port in `docker-compose.yml`.
+Data is kept in the Docker volume `erp-pg` between restarts. `docker compose down -v` deletes it and the next start begins with an empty database. If port 3000, 8080 or 5432 is already used on your computer, set `ERP_WEB_PORT`, `ERP_API_PORT` or `ERP_DB_PORT` before starting (`start.bat` and `start.sh` always check port 3000).
+
+### From a Jupyter notebook
+
+With Docker Desktop running, open `ERP.ipynb` from this folder in Jupyter and run the cells from top to bottom. It starts the same containers as Option A, shows the ERP inside the notebook or in a browser tab, and stops it again. It needs no extra Python packages. If port 3000, 8080 or 5432 is taken, it picks the next free one and tells you. The code behind the cells is `erp_local.py`.
 
 ### Option B: run each part yourself (for development)
 
