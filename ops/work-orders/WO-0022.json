@@ -1,0 +1,24 @@
+{
+  "id": "WO-0022",
+  "title": "M22 PBAS faculty appraisal",
+  "agent": "C02",
+  "status": "OPEN",
+  "requestedBy": "Ramesh, 2 Jan 2027 (PBAS module)",
+  "branch": "wo/WO-0022-m22-pbas-faculty-appraisal",
+  "baseRef": "origin/wo/WO-0021-m19-convocation-degrees-and-alumni",
+  "baseCommit": "d59b557939c5a80f7961b58fe3511522b11567e3",
+  "createdAt": "2027-01-02T01:38:18Z",
+  "acceptanceChecks": [
+    "PBAS added to the plan as module M22 with its own agent",
+    "teaching assessed from classes taken in M06 against classes assigned, graded per UGC 2018 Table 1",
+    "activities and research score from M08, M17 and self claims, scored per UGC 2018 Table 2 and verified by the HOD",
+    "CI green and staging release verified"
+  ],
+  "history": [
+    {
+      "at": "2027-01-02T01:38:18Z",
+      "status": "OPEN",
+      "note": "created from origin/wo/WO-0021-m19-convocation-degrees-and-alumni @ d59b557939c5"
+    }
+  ]
+}
