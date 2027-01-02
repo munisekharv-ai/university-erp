@@ -1,0 +1,59 @@
+{
+  "version": "v0.17.0",
+  "commit": "7e3cc7c3e6fe0879a26c22071ad48cae77673248",
+  "previousVersion": "v0.16.0",
+  "changes": [
+    "7e3cc7c WO-0023 M21: outreach activities, verified hours and accreditation trace",
+    "1b39725 [WO-0023] Open work order: M21 outreach and extension activities",
+    "f8af905 WO-0022 verified: staging v0.16.0, tracker updated",
+    "034fc7d [WO-0022] Status VERIFIED: CI run 53231465434 green; staging v0.16.0 verified, all fifteen suites pass (pbas 38)"
+  ],
+  "migrations": [
+    "V18__m21_outreach.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0023 CI run 53243979243 green",
+      "at": "2027-01-02T03:48:50Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2027-01-02T03:50:02Z",
+      "replaced": "v0.16.0",
+      "backup": "staging-before-v0.17.0-20270102T034850.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2027-01-02T03:48:50Z",
+      "event": "PREPARED",
+      "note": "commit 7e3cc7c3e6fe"
+    },
+    {
+      "at": "2027-01-02T03:48:50Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0023 CI run 53243979243 green)"
+    },
+    {
+      "at": "2027-01-02T03:48:51Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.17.0-20270102T034850.dump (692K)"
+    },
+    {
+      "at": "2027-01-02T03:49:04Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.16.0"
+    },
+    {
+      "at": "2027-01-02T03:50:02Z",
+      "event": "VERIFIED",
+      "note": "31 passed, 0 failed"
+    }
+  ]
+}
