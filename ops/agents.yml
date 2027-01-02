@@ -1,4 +1,4 @@
-# Registry of the 27 agent roles (Week 1). Authority rules: docs/operating-model/week01-roles-and-authority.md
+# Registry of the agent roles: 27 from Week 1, plus M22 PBAS added on 2 Jan 2027 at Ramesh's request (28). Authority rules: docs/operating-model/week01-roles-and-authority.md
 # Human approver for policy exceptions and production releases: Ramesh.
 operations:
   - { id: C01, name: Coordinator,          owns: [work-order routing, scheduling, capacity, retries], workflows: [W01, W03, W08] }
@@ -29,3 +29,4 @@ modules:
   - { id: M19, name: Alumni and Convocation,                package: alumni,      wave: 19-20, status: built }
   - { id: M20, name: Transport Management,                  package: transport,   wave: 17-18, status: built }
   - { id: M21, name: Outreach and Extension Activities,     package: outreach,    wave: 19-20 }
+  - { id: M22, name: Performance Based Appraisal System (PBAS), package: pbas,   wave: 19-20, status: built }

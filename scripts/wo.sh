@@ -14,7 +14,7 @@ set -euo pipefail
 ROOT=$(git rev-parse --show-toplevel)
 DIR=ops/work-orders
 WT_ROOT=${WO_WORKTREES:-$(dirname "$ROOT")/erp-worktrees}
-AGENTS="C01 C02 C03 C04 C05 C06 $(printf 'M%02d ' $(seq 1 21))"
+AGENTS="C01 C02 C03 C04 C05 C06 $(printf 'M%02d ' $(seq 1 22))"
 now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 die() { echo "wo: $*" >&2; exit 1; }
 need_jq() { command -v jq >/dev/null || die "jq is required"; }

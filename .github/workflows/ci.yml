@@ -128,6 +128,11 @@ jobs:
           API: http://localhost:8080/api
         run: bash scripts/wave4-alumni.sh 2>&1 | tee wave4-alumni.log; exit ${PIPESTATUS[0]}
 
+      - name: M22 PBAS faculty appraisal per UGC 2018 Appendix II
+        env:
+          API: http://localhost:8080/api
+        run: bash scripts/pbas.sh 2>&1 | tee pbas.log; exit ${PIPESTATUS[0]}
+
       - name: Restart recovery drill (Week 9)
         env:
           API: http://localhost:8080/api

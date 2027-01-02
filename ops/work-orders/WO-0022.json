@@ -1,7 +1,7 @@
 {
   "id": "WO-0022",
   "title": "M22 PBAS faculty appraisal",
-  "agent": "C02",
+  "agent": "M22",
   "status": "OPEN",
   "requestedBy": "Ramesh, 2 Jan 2027 (PBAS module)",
   "branch": "wo/WO-0022-m22-pbas-faculty-appraisal",
@@ -19,6 +19,12 @@
       "at": "2027-01-02T01:38:18Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0021-m19-convocation-degrees-and-alumni @ d59b557939c5"
+    },
+    {
+      "at": "2027-01-02T01:38:25Z",
+      "status": "OPEN",
+      "note": "Opened by C02 R&D because M22 was not yet in the agent registry; handed to the new M22 agent, registered in this work order",
+      "headCommit": null
     }
   ]
 }
