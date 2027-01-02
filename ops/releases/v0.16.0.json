@@ -1,0 +1,59 @@
+{
+  "version": "v0.16.0",
+  "commit": "d2133cba168e2acabd0cb6876e86eca86413f50a",
+  "previousVersion": "v0.15.0",
+  "changes": [
+    "d2133cb WO-0022 M22 PBAS: faculty appraisal per UGC 2018 Appendix II",
+    "9c70a68 [WO-0022] Open work order: M22 PBAS faculty appraisal",
+    "d59b557 WO-0021 verified: staging v0.15.0, tracker updated",
+    "3bf4676 [WO-0021] Status VERIFIED: CI run 53084289303 green; staging v0.15.0 verified, all fourteen suites pass (alumni 43)"
+  ],
+  "migrations": [
+    "V17__m22_pbas.sql"
+  ],
+  "ciOnCommit": "success",
+  "approvals": [
+    {
+      "target": "staging",
+      "by": "C04 Quality and Release",
+      "reference": "WO-0022 CI run 53231465434 green",
+      "at": "2027-01-02T01:48:21Z"
+    }
+  ],
+  "deployments": [
+    {
+      "target": "staging",
+      "at": "2027-01-02T01:49:26Z",
+      "replaced": "v0.15.0",
+      "backup": "staging-before-v0.16.0-20270102T014821.dump",
+      "status": "LIVE"
+    }
+  ],
+  "history": [
+    {
+      "at": "2027-01-02T01:48:21Z",
+      "event": "PREPARED",
+      "note": "commit d2133cba168e"
+    },
+    {
+      "at": "2027-01-02T01:48:21Z",
+      "event": "APPROVED_FOR_STAGING",
+      "note": "by C04 Quality and Release (WO-0022 CI run 53231465434 green)"
+    },
+    {
+      "at": "2027-01-02T01:48:23Z",
+      "event": "BACKUP",
+      "note": "staging-before-v0.16.0-20270102T014821.dump (636K)"
+    },
+    {
+      "at": "2027-01-02T01:48:34Z",
+      "event": "DEPLOYED_TO_STAGING",
+      "note": "replaced v0.15.0"
+    },
+    {
+      "at": "2027-01-02T01:49:26Z",
+      "event": "VERIFIED",
+      "note": "38 passed, 0 failed"
+    }
+  ]
+}
