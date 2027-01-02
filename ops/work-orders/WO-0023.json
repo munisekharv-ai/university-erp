@@ -2,7 +2,7 @@
   "id": "WO-0023",
   "title": "M21 outreach and extension activities",
   "agent": "M21",
-  "status": "OPEN",
+  "status": "VERIFIED",
   "requestedBy": "Schedule trigger (Phase 2 weeks 19-20)",
   "branch": "wo/WO-0023-m21-outreach-and-extension-activities",
   "baseRef": "origin/wo/WO-0022-m22-pbas-faculty-appraisal",
@@ -19,6 +19,12 @@
       "at": "2027-01-02T03:42:53Z",
       "status": "OPEN",
       "note": "created from origin/wo/WO-0022-m22-pbas-faculty-appraisal @ f8af9055ab28"
+    },
+    {
+      "at": "2027-01-02T03:50:13Z",
+      "status": "VERIFIED",
+      "note": "CI run 53243979243 green; staging v0.17.0 verified, all sixteen suites pass (outreach 31)",
+      "headCommit": "7e3cc7c3e6fe0879a26c22071ad48cae77673248"
     }
   ]
 }
